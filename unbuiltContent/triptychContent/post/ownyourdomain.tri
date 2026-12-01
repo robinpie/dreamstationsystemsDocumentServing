@@ -1,0 +1,22 @@
+---
+id: ownyourdomain
+kind: post
+title: A quick thought on email and Google bans: just own your domain
+date: 2026-11-30
+updated: 2026-11-30
+description: It’s not that hard.
+pangram: https://www.pangram.com/history/c2666860-f8bf-4382-9d33-6eb06ad55a07?ucc=tp64Jv2K7C4
+---
+
+Recently, there’s been some noise about how easy it is to get banned from Google and about the lacking appeals process. This is especially important because:
+
+1. tons of people use Gmail as their email provider
+2. your email is a massively important identity factor these days
+
+You can find countless stories of people’s lives getting messed up over being banned from their email provider.
+
+You might be surprised to hear that I don’t think this is, like, a problem (outside of “vote with your feet if you’re not happy”). What I mean is, they don’t need to be regulated to be less ban‐happy or something. Google doesn’t have a monopoly over (receiving!) email yet, you can just leave `gmail.com`.
+
+“Leave to where, some other cloud provider with a different arbitrary TOS, or one of the small weirdo services that will go defunct in five years? It’s not realistic for everybody to self‐host their email.” Well, yes, do one of those too, but the real solution is on a different layer: just own the domain your email is on. You can even point it to Gmail until doing something else is necessary! It’s about an hour of work (I’m not going to regurgitate the instructions for every email service here, they’re pretty easy to find), the cheaper domains cost only $10–20 a year, and it’s pretty much a one‐time setup outside of renewing it annually. If you get banned from your provider or just want to leave, you can just switch without losing your address.
+
+(This also applies for most of the stuff Google offers, you don’t need to rely on Drive (Drive can be one of your two backups, but have another one on e.g. disks), you don’t need to rely on Gemini (wait six months and open models will have caught up again), etc.)

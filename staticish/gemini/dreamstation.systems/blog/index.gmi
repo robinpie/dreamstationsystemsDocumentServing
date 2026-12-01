@@ -1,5 +1,6 @@
 # blog
 
+=> ownyourdomain.gmi   A quick thought on email and Google bans: just own your domain | 2026-11-30
 => modernplaintext.gmi Modern Motherfucking Plaintext | 2026-11-24
 => ebeg.gmi            Please help Ruby register for her final year | 2026-11-16
 => justuseipv6.gmi     Just Fucking Use IPv6 | 2026-11-08
