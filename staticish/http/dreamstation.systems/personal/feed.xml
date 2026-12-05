@@ -3,13 +3,58 @@
   <title>robin’s blog</title>
   <subtitle>the least consistent blog on the W3</subtitle>
   <id>https://dreamstation.systems/personal/blog.html</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-05T00:00:00Z</updated>
   <link rel="alternate" type="text/html" href="https://dreamstation.systems/personal/blog.html"/>
   <link rel="self" type="application/atom+xml" href="https://dreamstation.systems/personal/feed.xml"/>
   <author>
     <name>robin</name>
     <email>robin@dreamstation.systems</email>
   </author>
+  <entry>
+    <title>DKIM was introduced at a very unlucky time; or, happy 20 years of CVE-2008-0166</title>
+    <id>https://dreamstation.systems/personal/dkimdebian.html</id>
+    <link rel="alternate" type="text/html" href="https://dreamstation.systems/personal/dkimdebian.html"/>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary type="text">Dozens of domains using trivially weak DKIM keys</summary>
+    <content type="html">&lt;p class="dateline"&gt;&lt;time datetime="2026-12-05"&gt;2026-12-05&lt;/time&gt;&lt;/p&gt;
+
+    &lt;h2&gt;CVE-2008-0166&lt;/h2&gt;
+
+    &lt;p&gt;From 2006 to 2008, the Debian package (and downstream packages like Ubuntu’s) of the cryptography library OpenSSL had a very bad bug where most of the entropy that was powering the random number generator was not being fed into the pool. After the patch, the only varying input into the RNG was the PID, for which there are only 32,768 possible values. As a result, Debian OpenSSL could only generate 32,768 possible keys per architecture per key type.&lt;/p&gt;
+
+    &lt;p&gt;(This isn’t solely Debian’s fault — the change was &lt;a href="https://marc.info/?l=openssl-dev&amp;amp;m=114652287210110&amp;amp;w=2"&gt;seemingly, unclearly OKed by an OpenSSL maintainer&lt;/a&gt; in a way that people still argue about.)&lt;/p&gt;
+
+    &lt;p&gt;Shortly after it became public, every possible key was quickly enumerated, and the space was small enough that attackers could simply try every key on suspected vulnerable systems.&lt;/p&gt;
+
+    &lt;h2&gt;DKIM&lt;/h2&gt;
+
+    &lt;p&gt;Separately, DomainKeys Identified Mail, which is a standard for cryptographically signing outgoing e‐mail to prove that that mail was authorized to come from that domain, was emerging around this time. In 2007, the first DKIM standard compatible with the modern one was &lt;a href="https://www.rfc-editor.org/info/rfc4871/"&gt;introduced as an IETF Proposed Standard&lt;/a&gt;, and some early adopters implemented it on their mail servers.&lt;/p&gt;
+
+    &lt;p&gt;Naturally, many of these keys were generated, in 2007, on the popular server OS Debian, using the well‐respected cryptography library OpenSSL.&lt;/p&gt;
+
+    &lt;p&gt;Did I mention that DKIM doesn’t require key rotation?&lt;/p&gt;
+
+    &lt;h2&gt;96 of the top million domains still use CVE-2008-0166 keys&lt;/h2&gt;
+
+    &lt;p&gt;A few weeks ago, I scraped the DKIM DNS records for the Tranco top million domains. Without even narrowing it down to domains that send e‐mail, 96 of them still ship CVE-2008-0166 keys. (I e‐mailed most of them to alert them of this, and that number is down from 101.) This means that anyone can forge mail validly signed for their domain.&lt;/p&gt;
+
+    &lt;p&gt;This includes a major standards organization, the healthcare department of a government, and several relatively small‐time IT companies.&lt;/p&gt;
+
+    &lt;p&gt;I’m not going to name them here, but they’re really trivial to find with the process I’ve described.&lt;/p&gt;
+
+    &lt;h2&gt;Other bad keys&lt;/h2&gt;
+
+    &lt;p&gt;As part of this, I ran everything I scraped through &lt;a href="https://badkeys.info/"&gt;badkeys&lt;/a&gt;, which also caught these other issues with DKIM keys (today’s numbers, down ~5% from when I e‐mailed most of the affected domains):&lt;/p&gt;
+
+    &lt;ul&gt;
+      &lt;li&gt;1 public key corresponding to a private key leaked in an unrelated incident&lt;/li&gt;
+      &lt;li&gt;18 private keys published in DNS&lt;/li&gt;
+      &lt;li&gt;386 keys under 768 bits&lt;/li&gt;
+      &lt;li&gt;2,122 keys 768–1023 bits&lt;/li&gt;
+      &lt;li&gt;124 malformed keys&lt;/li&gt;
+    &lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>A quick thought on email and Google bans: just own your domain</title>
     <id>https://dreamstation.systems/personal/ownyourdomain.html</id>
