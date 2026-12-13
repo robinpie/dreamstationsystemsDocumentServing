@@ -110,6 +110,9 @@ Another 527 pages refer to .hsm files. These are also Construct 2 data files, bu
 
 tools/hsmrender.py converts all of the music data into looping audio files. It does this offline. It extracts all of the short samples using ffmpeg, then combines them with NumPy into a single waveform containing all of the short sounds. Audio that would otherwise continue past the end of the sequence is wrapped around to the beginning. This makes the resulting audio loop cleanly.
 
+I’m graduating in IT in May 2027 and I’m looking for work.
+=> https://dreamstation.systems/resume.html   Résumé
+
 => /blog/   back to blog
 => /        back to home
 

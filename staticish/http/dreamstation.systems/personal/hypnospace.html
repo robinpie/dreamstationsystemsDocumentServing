@@ -251,6 +251,15 @@ links that resolve to no exported page: 13 distinct, 48 references</pre>
     <p>Another 527 pages refer to <code>.hsm</code> files. These are also Construct 2 data files, but they contain small tracker‐style compositions made from short audio samples. The music logic is in the <code>HypnOS</code> event sheet alongside the rest of the page logic. Therefore, the same reverse‐engineering approach works: the <code>Play Music Sounds</code> group sends music information to a three‐dimensional sequence <code>(step, pattern×track, parameter)</code>. The <code>BPM Timer</code> event group calculates <code>secPerStep = 1 / (BPM/60) / 4</code> — one step is a 1/16th note. The <code>FREQOUT</code> object at ID 60 converts pitch numbers into audio frequencies (using a different method for long notes).</p>
 
     <p><code>tools/hsmrender.py</code> converts all of the music data into looping audio files. It does this offline. It extracts all of the short samples using <code>ffmpeg</code>, then combines them with NumPy into a single waveform containing all of the short sounds. Audio that would otherwise continue past the end of the sequence is wrapped around to the beginning. This makes the resulting audio loop cleanly.</p>
+
+    <!-- postfoot:start  Bolt-on notice under every post, from
+         unbuiltContent/triptychTemplates/html/postfoot.inc via
+         {{include:postfoot.inc}} in post.tpl. Delete that file (and its
+         gemini/gopher twins) to remove it everywhere. makeFeed.py cuts
+         this region out of the feeds. lang="en" because the toki pona
+         translations use the same template. -->
+    <aside lang="en">I’m graduating in IT in <time datetime="2027-05">May 2027</time> and I’m looking for work. <a href="https://dreamstation.systems/resume.html">Résumé</a></aside>
+    <!-- postfoot:end -->
   </main>
   <footer>
     <ul class="badges">

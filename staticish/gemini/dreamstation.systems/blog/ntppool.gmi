@@ -35,6 +35,9 @@ This is a long‐term commitment. You can remove yourself from the pool whenever
 
 => https://pages.cs.wisc.edu/~plonka/netgear-sntp/   the 2003 Netgear–University of Wisconsin incident
 
+I’m graduating in IT in May 2027 and I’m looking for work.
+=> https://dreamstation.systems/resume.html   Résumé
+
 => /blog/   back to blog
 => /        back to home
 

@@ -65,5 +65,8 @@
     (Yes, I’ve given up the fight on LS and PS over [CR]LF. So it goes.)
 ```
 
+I’m graduating in IT in May 2027 and I’m looking for work.
+=> https://dreamstation.systems/resume.html   Résumé
+
 => /blog/   back to blog
 => /        back to home

@@ -44,3 +44,6 @@ badkeys: <https://badkeys.info/>
 - 386 keys under 768 bits
 - 2,122 keys 768–1023 bits
 - 124 malformed keys
+
+I’m graduating in IT in May 2027 and I’m looking for work.
+Résumé: https://dreamstation.systems/resume.html

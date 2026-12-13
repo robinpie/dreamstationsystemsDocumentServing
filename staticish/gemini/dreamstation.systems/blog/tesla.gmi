@@ -115,6 +115,9 @@ I asked the NTP Pool server operator community board if anyone else who happens 
 
 but nobody else has said anything. I am wondering if they are re‐resolving pool-ntp.tesla.com every single time and hitting everything the geolocation magic will let them reach, or if they just collected a few pool IPs and are only hammering those.
 
+I’m graduating in IT in May 2027 and I’m looking for work.
+=> https://dreamstation.systems/resume.html   Résumé
+
 => /blog/   back to blog
 => /        back to home
 

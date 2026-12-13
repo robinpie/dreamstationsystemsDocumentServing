@@ -1229,6 +1229,25 @@ sub render_template {
 			map { /^\0(.*)$/s ? $1 : $_ eq '' ? '' : $ind . $_ } split /\n/, $v;
 	}gme;
 	$t =~ s{\{\{(\w+)\}\}}{ defined $vars->{$1} ? $vars->{$1} : '' }ge;
+	# {{include:name}}, alone on its line: the file `name` beside the
+	# template, verbatim — no substitution, no re-indenting. A missing file
+	# takes the whole line with it, so deleting the file is the off switch
+	# and the output is byte-identical to a template without the line. Done
+	# last, so nothing in an included file is ever read as a placeholder.
+	# Used for bolt-on notices such as postfoot.inc; see triptych.md §7.
+	my $dir = $path =~ s{/[^/]*$}{}r;
+	$t =~ s{^\{\{include:([\w.-]+)\}\}\n}{
+		my $f = "$dir/$1";
+		my $inc = '';
+		if (-f $f) {
+			open my $ih, '<:encoding(UTF-8)', $f or die "triptych: $f: $!\n";
+			local $/;
+			$inc = <$ih>;
+			close $ih;
+			$inc .= "\n" if $inc ne '' && $inc !~ /\n\z/;
+		}
+		$inc;
+	}gme;
 	return $t;
 }
 

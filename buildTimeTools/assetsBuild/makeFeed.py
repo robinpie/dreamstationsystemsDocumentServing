@@ -171,6 +171,10 @@ def body(post):
 
     inner = re.sub(r'<h1 class="post-title">.*?</h1>', "", inner, count=1,
                    flags=re.S)
+    # The bolt-on postfoot notice (triptychTemplates/html/postfoot.inc) is
+    # site chrome, not the post: keep it out of every entry.
+    inner = re.sub(r"<!-- postfoot:start.*?<!-- postfoot:end -->", "",
+                   inner, flags=re.S)
     inner = re.sub(r"<!--.*?-->", "", inner, flags=re.S)
 
     base = post["url"]

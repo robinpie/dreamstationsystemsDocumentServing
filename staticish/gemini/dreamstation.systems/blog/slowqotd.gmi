@@ -92,6 +92,9 @@ my satisfaction.[wait 1][type 0]
 
 The client sees the Still Alive output as 473 bytes total; remember, the delays aren’t part of the bytestream, it’s just a slow network.
 
+I’m graduating in IT in May 2027 and I’m looking for work.
+=> https://dreamstation.systems/resume.html   Résumé
+
 => /blog/   back to blog
 => /        back to home
 

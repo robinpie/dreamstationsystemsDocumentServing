@@ -142,6 +142,9 @@ Seriously? Not even a system_reminder? No Pliny copy and paste?
 
 5,378 pages returned 202 Accepted for a GET, which is meaningless for fetching a page.
 
+I’m graduating in IT in May 2027 and I’m looking for work.
+=> https://dreamstation.systems/resume.html   Résumé
+
 => /blog/   back to blog
 => /        back to home
 

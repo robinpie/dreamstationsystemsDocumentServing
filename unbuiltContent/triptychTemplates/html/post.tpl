@@ -148,6 +148,7 @@
     <p class="dateline"><time datetime="{{date}}">{{date}}</time>{{?edited}}, {{s_edited}} <time datetime="{{updated}}">{{updated}}</time>{{/edited}}</p>
 
     {{indent:body}}
+{{include:postfoot.inc}}
   </main>
   <footer>
     <ul class="badges">

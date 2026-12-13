@@ -36,5 +36,8 @@ Don’t sublease to customers, don’t use it for single‐stack IPv4 hosts, don
 
 If you are rolling out IPv6 in the ARIN region and need IPv4 for translators or dual‐stack services, you can likely get a fresh /24 from ARIN for nothing on top of your existing RSP fee. You don’t need to pay market rates or win the waiting list lottery. The pool has more than 13,000 /24s left with only about 55 issued ⅌ month, and requests are usually reviewed within days.
 
+I’m graduating in IT in May 2027 and I’m looking for work.
+=> https://dreamstation.systems/resume.html   Résumé
+
 => /blog/   back to blog
 => /        back to home

@@ -99,4 +99,7 @@ the Still Alive .sqotd script: <ftp://dreamstation.systems/qotdArchive/20260623.
 
 The client sees the Still Alive output as 473 bytes total; remember, the delays aren’t part of the bytestream, it’s just a slow network.
 
+I’m graduating in IT in May 2027 and I’m looking for work.
+Résumé: https://dreamstation.systems/resume.html
+
 toki pona: /0/tok/blog/slowqotd.txt

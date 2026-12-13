@@ -102,6 +102,9 @@ NAT certainly isn’t the only reason why the modern internet is full of central
 
 [1] Yes, I’m conflating NAT and PAT here. Sorry.
 
+I’m graduating in IT in May 2027 and I’m looking for work.
+=> https://dreamstation.systems/resume.html   Résumé
+
 => /blog/   back to blog
 => /        back to home
 
