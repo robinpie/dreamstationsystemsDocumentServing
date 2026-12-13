@@ -15,6 +15,7 @@ ipv6now.gif	2cddd050f5cd5a937fe0c65a488e210657dde84868a19ded2fb5e4e63612f3e6	88	
 monero.png	51076f6148c01db3e6e081629cf278b5d384816376e1fa4ccf199fc75bfc3e62	88	31	webp:1142 jxl:1563 png:2818 avif:4121	-
 mspaintadventures.png	48705d6f7e0b144161919a72564e51d62b7c8b09b65981b257387cbd24530386	88	31	webp:562 jxl:690 png:1483 avif:3081	-
 nginx.png	f52836ab6c5ecadf5d1b5e67ff06d5af2c75077b1de8769596205aba9ce4f5b0	88	31	jxl:553 png:636 webp:640 avif:4476	-
+ntppool.png	b7983e3793d55dce9be7c333ff5c228bef7b261b9fafc8c2a3a987594f87d426	88	31	webp:314 jxl:369 avif:2427 png:6637	-
 pi.png	27f955bba198669e0be6c787d851c4e74ae05b67d40a4c3b884d24c6554075f4	88	31	jxl:175 webp:208 png:462 avif:659	-
 secretlittlehaven.png	4b361c82731ba9ad66bc5ccf7641411151d80350350bf2903564afaccb8f8b1d	88	31	jxl:5404 webp:5440 png:5970 avif:6381	-
 trans-flag.gif	c430f1e5e4bc80e3dfccf9c6323b587a270779a807da0672f009587ac11328c2	88	31	webp:1592 gif:2852 avif:3868	jxl: cjxl cannot keep its loop count (plays 11 times, a JXL would loop forever)
