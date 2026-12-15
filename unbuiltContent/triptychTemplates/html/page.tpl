@@ -61,6 +61,7 @@
       <a href="{{nav_blog}}">{{s_blog}}</a>
       <a href="/professional">{{s_professional}}</a>
       <a href="https://grandexchange.dreamstation.systems">{{s_openget}}</a>
+      <a href="https://pingplace.dreamstation.systems/">{{s_pingplace}}</a>
 
     </nav>
     <div id="theme-switcher" class="theme-switcher">
