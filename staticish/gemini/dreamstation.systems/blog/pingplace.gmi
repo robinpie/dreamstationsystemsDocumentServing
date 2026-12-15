@@ -1,0 +1,23 @@
+# pingplace
+
+I just deployed a new little network toy, pingplace, inspired by stuff like reddit’s old /r/place. You can draw sRGB on a 4096x4096 canvas with only ICMPv6 echoes, carrying no meaningful information in the payload. Every possible color value of every possible pixel is individually addressed, and pinging it just activates.
+
+=> https://pingplace.dreamstation.systems/   pingplace
+
+I describe how to use it on the page itself, but I’m writing this post because I think how it works is pretty neat:
+
+Within my home network, inside the /48 that I own, I routed an entire /64 (2620:c5:d000:a003::/64) to one Debian machine, and marked an entire /68 (2620:c5:d000:a003:e000::/68) as local to the machine. This gets the Linux kernel to reply to pings to the whole /68. This is entirely separate from the backend code itself, save for the deploy script making sure it’s set up correctly.
+
+Because of that, I don’t have to write any actual ping handling code, Linux replies to them for me. I just open a raw ICMPv6 socket with IPV6_RECVPKTINFO filtered to echo requests only, read the address that IPV6_PKTINFO gives me, and ignore the rest of the packet.
+
+I can then just interpret the address as data: within the host portion eXXX:YYYR:RGGB:B000, XXX and YYY are used to set pixel coordinates, and RRGGBB is used to set color.
+
+We write to a mmapped 24‐bit BMP (BMP because it’s trivial and uncompressed, so I can bit twiddle without any re‐encode step and can go straight to any coordinate).
+
+We re‐encode it as a webp (a lossy preview and a lossless version), but only when someone asks for the webpage (because with botting and the fact that you can only send one ping at once I expect a lot more writes than reads).
+
+I’m graduating in IT in May 2027 and I’m looking for work.
+=> https://dreamstation.systems/resume.html   Résumé
+
+=> /blog/   back to blog
+=> /        back to home

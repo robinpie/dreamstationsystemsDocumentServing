@@ -3,13 +3,36 @@
   <title>robin’s blog</title>
   <subtitle>the least consistent blog on the W3</subtitle>
   <id>https://dreamstation.systems/personal/blog.html</id>
-  <updated>2026-12-05T00:00:00Z</updated>
+  <updated>2026-12-15T00:00:00Z</updated>
   <link rel="alternate" type="text/html" href="https://dreamstation.systems/personal/blog.html"/>
   <link rel="self" type="application/atom+xml" href="https://dreamstation.systems/personal/feed.xml"/>
   <author>
     <name>robin</name>
     <email>robin@dreamstation.systems</email>
   </author>
+  <entry>
+    <title>pingplace</title>
+    <id>https://dreamstation.systems/personal/pingplace.html</id>
+    <link rel="alternate" type="text/html" href="https://dreamstation.systems/personal/pingplace.html"/>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="text">Draw with ICMPv6</summary>
+    <content type="html">&lt;p class="dateline"&gt;&lt;time datetime="2026-12-15"&gt;2026-12-15&lt;/time&gt;&lt;/p&gt;
+
+    &lt;p&gt;I just deployed a new little network toy, &lt;a href="https://pingplace.dreamstation.systems/"&gt;pingplace&lt;/a&gt;, inspired by stuff like reddit’s old /r/place. You can draw sRGB on a 4096x4096 canvas with only ICMPv6 echoes, carrying no meaningful information in the payload. Every possible color value of every possible pixel is individually addressed, and pinging it just activates.&lt;/p&gt;
+
+    &lt;p&gt;I describe how to use it on the page itself, but I’m writing this post because I think how it works is pretty neat:&lt;/p&gt;
+
+    &lt;p&gt;Within my home network, inside the /48 that I own, I routed an entire /64 (&lt;code&gt;2620:c5:d000:a003::/64&lt;/code&gt;) to one Debian machine, and marked an entire /68 (&lt;code&gt;2620:c5:d000:a003:e000::/68&lt;/code&gt;) as local to the machine. This gets the Linux kernel to reply to pings to the whole /68. This is entirely separate from the backend code itself, save for the deploy script making sure it’s set up correctly.&lt;/p&gt;
+
+    &lt;p&gt;Because of that, I don’t have to write any actual ping handling code, Linux replies to them for me. I just open a raw ICMPv6 socket with &lt;code&gt;IPV6_RECVPKTINFO&lt;/code&gt; filtered to echo requests only, read the address that &lt;code&gt;IPV6_PKTINFO&lt;/code&gt; gives me, and ignore the rest of the packet.&lt;/p&gt;
+
+    &lt;p&gt;I can then just interpret the address as data: within the host portion &lt;code&gt;eXXX:YYYR:RGGB:B000&lt;/code&gt;, XXX and YYY are used to set pixel coordinates, and RRGGBB is used to set color.&lt;/p&gt;
+
+    &lt;p&gt;We write to a mmapped 24‐bit BMP (BMP because it’s trivial and uncompressed, so I can bit twiddle without any re‐encode step and can go straight to any coordinate).&lt;/p&gt;
+
+    &lt;p&gt;We re‐encode it as a webp (a lossy preview and a lossless version), but only when someone asks for the webpage (because with botting and the fact that you can only send one ping at once I expect a lot more writes than reads).&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>DKIM was introduced at a very unlucky time; or, happy 20 years of CVE-2008-0166</title>
     <id>https://dreamstation.systems/personal/dkimdebian.html</id>
