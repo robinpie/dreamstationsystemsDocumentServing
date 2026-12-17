@@ -30,7 +30,7 @@
 
     &lt;p&gt;Also, I know “port scanners run NTP Pool servers” isn’t breaking news, but I wanted to take a sample and profile the current servers.&lt;/p&gt;
 
-    &lt;p&gt;Over the course of a few minutes around 02:45 UTC on 2026-12-14, I sent a NTP query from unique, sparse, randomly synthesized addresses in &lt;code&gt;2620:c5:d000:a366::/64&lt;/code&gt; to 2,374 NTP pool servers and got replies from 2,356 of them (partially because some servers are typically down, maybe partially because my connection isn’t supremely reliable.)&lt;/p&gt;
+    &lt;p&gt;Over the course of a few minutes around 02:45 UTC on 2026-12-14, I sent a NTP query from unique, sparse, randomly synthesized addresses in &lt;code&gt;2620:c5:d000:a3cc::/64&lt;/code&gt; to 2,374 NTP pool servers and got replies from 2,356 of them (partially because some servers are typically down, maybe partially because my connection isn’t supremely reliable.)&lt;/p&gt;
 
     &lt;p&gt;Within 81 hours, 15 of my synthesized addresses received unexpected traffic. I’m quite confident that there’s no explanation for this other than the NTP Pool. (It is well‐known that the vast majority of IP space is never scanned, but as confirmation, I ran a control: I listened to everything on a /64 that had never ever sent traffic, and the only incoming traffic was on &lt;code&gt;::&lt;/code&gt; and &lt;code&gt;::1&lt;/code&gt;: predictable addresses.)&lt;/p&gt;
 
