@@ -1,0 +1,50 @@
+---
+id: ntpscanners
+kind: post
+title: Port scanners running NTP Pool servers to find live IPv6 hosts
+date: 2026-12-17
+updated: 2026-12-17
+description: IPv6 isn’t “scan‐resistant”
+pangram: https://www.pangram.com/history/e8e2bbe5-7aeb-4ee1-a290-d63121b0f4bb
+---
+
+## On port scanners
+
+First off, I want to be clear that I don’t think there’s anything wrong with running port scanners for research/personal interest/fun, and I’m not at all denouncing these pool servers.
+
+I’m making this post for two reasons:
+
+1. Primarily: I thought this was cool data.
+2. I also want to emphasize that **you should not be relying on IPv6’s “scanning resistance” to do anything meaningful**. For one, security through obscurity is never a good idea. Here, my point is that your addresses are not as obscure as you think: your devices, by default, probably make tons of outbound connections to weird places you probably never really think about. Time sync is one of them, and many IoT devices, Debian, Fedora, RHEL, Arch, many other distros, OpenWrt, pfSense, and the big three BSDs all use the NTP Pool, which is entirely volunteer‐run with the only requirement being that you serve correct NTP.
+
+## The data
+
+Also, I know “port scanners run NTP Pool servers” isn’t breaking news, but I wanted to take a sample and profile the current servers.
+
+Over the course of a few minutes around 02:45 UTC on 2026-12-14, I sent a NTP query from unique, sparse, randomly synthesized addresses in `2620:c5:d000:a366::/64` to 2,374 NTP pool servers and got replies from 2,356 of them (partially because some servers are typically down, maybe partially because my connection isn’t supremely reliable.)
+
+Within 81 hours, 15 of my synthesized addresses received unexpected traffic. I’m quite confident that there’s no explanation for this other than the NTP Pool. (It is well‐known that the vast majority of IP space is never scanned, but as confirmation, I ran a control: I listened to everything on a /64 that had never ever sent traffic, and the only incoming traffic was on `::` and `::1`: predictable addresses.)
+
+(The scanners almost certainly aren’t done: I’ll update this post more later.)
+
+Given that >0.6% of IPv6 pool servers feed port scanners, and devices query NTP very often, it is almost certain that a scanner will index any pool client pretty quickly.
+
+### BinaryEdge
+
+BinaryEdge was a Shodan‐like internet‐wide scanning service. The public search product was shut down in 2025, but I’m still getting port scans from them, I guess to feed Coalition’s internal data.
+
+I was scanned from at least 63 source IP addresses that reverse DNS to names ending in `.prod.binaryedge.ninja`. They scanned IP addresses that made NTP queries to eight pool addresses in AWS ranges, and the pool addresses all ended with `::be00:4` or `::be00:5`. None of the pool addresses have PTR records.
+
+They tried TCP 443 and 8443 in three waves, and 3388 and 3389 in one.
+
+### Unknown Alibaba Cloud operator
+
+I queried 49 NTP Pool servers running on Alibaba, and later got non‐NTP traffic back from 3 of them. Each address got a slow scan of 98–99 ports, starting at 63 hours in and lasting 5 hours. It sent about one port every 3 minutes, rotating between four source addresses. The slow pace and rotating addresses look like they’re deliberately trying to be stealthy.
+
+### Unknown Tencent Cloud operator
+
+18 minutes after one of my queries to a Tencent Cloud server, a nearby address tried 7 TCP ports: 23, 80, 443, 5555, 6379, 8080, and 8443.
+
+### Miscellaneous
+
+There were also five reverse DNS lookups of our IPs, all within 5 minutes of our queries, probably just servers or monitoring tools resolving names for logs. Three hosts also sent our addresses one 1,348‐byte ping, all within 18 seconds 21.7 hours in.

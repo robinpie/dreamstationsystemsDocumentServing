@@ -3,13 +3,65 @@
   <title>robin’s blog</title>
   <subtitle>the least consistent blog on the W3</subtitle>
   <id>https://dreamstation.systems/personal/blog.html</id>
-  <updated>2026-12-15T00:00:00Z</updated>
+  <updated>2026-12-17T00:00:00Z</updated>
   <link rel="alternate" type="text/html" href="https://dreamstation.systems/personal/blog.html"/>
   <link rel="self" type="application/atom+xml" href="https://dreamstation.systems/personal/feed.xml"/>
   <author>
     <name>robin</name>
     <email>robin@dreamstation.systems</email>
   </author>
+  <entry>
+    <title>Port scanners running NTP Pool servers to find live IPv6 hosts</title>
+    <id>https://dreamstation.systems/personal/ntpscanners.html</id>
+    <link rel="alternate" type="text/html" href="https://dreamstation.systems/personal/ntpscanners.html"/>
+    <published>2026-12-17T00:00:00Z</published>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary type="text">IPv6 isn’t “scan‐resistant”</summary>
+    <content type="html">&lt;p class="dateline"&gt;&lt;time datetime="2026-12-17"&gt;2026-12-17&lt;/time&gt;&lt;/p&gt;
+
+    &lt;h2&gt;On port scanners&lt;/h2&gt;
+
+    &lt;p&gt;First off, I want to be clear that I don’t think there’s anything wrong with running port scanners for research/personal interest/fun, and I’m not at all denouncing these pool servers.&lt;/p&gt;
+
+    &lt;p&gt;I’m making this post for two reasons:&lt;/p&gt;
+
+    &lt;ol&gt;
+      &lt;li&gt;Primarily: I thought this was cool data.&lt;/li&gt;
+      &lt;li&gt;I also want to emphasize that &lt;strong&gt;you should not be relying on IPv6’s “scanning resistance” to do anything meaningful&lt;/strong&gt;. For one, security through obscurity is never a good idea. Here, my point is that your addresses are not as obscure as you think: your devices, by default, probably make tons of outbound connections to weird places you probably never really think about. Time sync is one of them, and many IoT devices, Debian, Fedora, RHEL, Arch, many other distros, OpenWrt, pfSense, and the big three BSDs all use the NTP Pool, which is entirely volunteer‐run with the only requirement being that you serve correct NTP.&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;h2&gt;The data&lt;/h2&gt;
+
+    &lt;p&gt;Also, I know “port scanners run NTP Pool servers” isn’t breaking news, but I wanted to take a sample and profile the current servers.&lt;/p&gt;
+
+    &lt;p&gt;Over the course of a few minutes around 02:45 UTC on 2026-12-14, I sent a NTP query from unique, sparse, randomly synthesized addresses in &lt;code&gt;2620:c5:d000:a366::/64&lt;/code&gt; to 2,374 NTP pool servers and got replies from 2,356 of them (partially because some servers are typically down, maybe partially because my connection isn’t supremely reliable.)&lt;/p&gt;
+
+    &lt;p&gt;Within 81 hours, 15 of my synthesized addresses received unexpected traffic. I’m quite confident that there’s no explanation for this other than the NTP Pool. (It is well‐known that the vast majority of IP space is never scanned, but as confirmation, I ran a control: I listened to everything on a /64 that had never ever sent traffic, and the only incoming traffic was on &lt;code&gt;::&lt;/code&gt; and &lt;code&gt;::1&lt;/code&gt;: predictable addresses.)&lt;/p&gt;
+
+    &lt;p&gt;(The scanners almost certainly aren’t done: I’ll update this post more later.)&lt;/p&gt;
+
+    &lt;p&gt;Given that &amp;gt;0.6% of IPv6 pool servers feed port scanners, and devices query NTP very often, it is almost certain that a scanner will index any pool client pretty quickly.&lt;/p&gt;
+
+    &lt;h3&gt;BinaryEdge&lt;/h3&gt;
+
+    &lt;p&gt;BinaryEdge was a Shodan‐like internet‐wide scanning service. The public search product was shut down in 2025, but I’m still getting port scans from them, I guess to feed Coalition’s internal data.&lt;/p&gt;
+
+    &lt;p&gt;I was scanned from at least 63 source IP addresses that reverse DNS to names ending in &lt;code&gt;.prod.binaryedge.ninja&lt;/code&gt;. They scanned IP addresses that made NTP queries to eight pool addresses in AWS ranges, and the pool addresses all ended with &lt;code&gt;::be00:4&lt;/code&gt; or &lt;code&gt;::be00:5&lt;/code&gt;. None of the pool addresses have PTR records.&lt;/p&gt;
+
+    &lt;p&gt;They tried TCP 443 and 8443 in three waves, and 3388 and 3389 in one.&lt;/p&gt;
+
+    &lt;h3&gt;Unknown Alibaba Cloud operator&lt;/h3&gt;
+
+    &lt;p&gt;I queried 49 NTP Pool servers running on Alibaba, and later got non‐NTP traffic back from 3 of them. Each address got a slow scan of 98–99 ports, starting at 63 hours in and lasting 5 hours. It sent about one port every 3 minutes, rotating between four source addresses. The slow pace and rotating addresses look like they’re deliberately trying to be stealthy.&lt;/p&gt;
+
+    &lt;h3&gt;Unknown Tencent Cloud operator&lt;/h3&gt;
+
+    &lt;p&gt;18 minutes after one of my queries to a Tencent Cloud server, a nearby address tried 7 TCP ports: 23, 80, 443, 5555, 6379, 8080, and 8443.&lt;/p&gt;
+
+    &lt;h3&gt;Miscellaneous&lt;/h3&gt;
+
+    &lt;p&gt;There were also five reverse DNS lookups of our IPs, all within 5 minutes of our queries, probably just servers or monitoring tools resolving names for logs. Three hosts also sent our addresses one 1,348‐byte ping, all within 18 seconds 21.7 hours in.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>pingplace</title>
     <id>https://dreamstation.systems/personal/pingplace.html</id>
