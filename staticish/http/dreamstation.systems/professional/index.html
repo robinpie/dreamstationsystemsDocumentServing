@@ -63,7 +63,7 @@
       {
         "@type": "WebSite",
         "@id": "https://dreamstation.systems/#website",
-        "dateModified": "2026-12-05",
+        "dateModified": "2026-12-19",
         "url": "https://dreamstation.systems/",
         "name": "dreamstation.systems",
         "description": "The personal domain of Robin Reel: a professional profile, an informal personal site and blog, and a public status page for the services running on the host.",
@@ -318,7 +318,7 @@
 
   <p>I am an IT specialist at a healthcare provider in Springfield, Missouri, where I look after the network, the servers, the endpoints and the security of both. I am finishing a BS in Information Technology on the IT Infrastructure track at Missouri State University in May 2027.</p>
 
-  <p>I’m most passionate about working with things that people actually depend on. I operate three public NTP servers, my own AS, and my own mail server. I’ve also found multiple security vulnerabilities in deployed software, including one that was a risk to patient safety.</p>
+  <p>I’m most passionate about working with things that people actually depend on. I operate five public NTP servers, my own AS, two Tor relays, and my own mail server. I’ve also found multiple security vulnerabilities in deployed software, including one that was a risk to patient safety.</p>
 
   <p>I’m most interested in infrastructure, systems administration, and security roles where reliability and security have real stakes. Available full‐time beginning <time datetime="2027-05">May 2027</time>, or possibly sooner for internships/temporary work.</p>
 </section>
@@ -391,17 +391,17 @@
 
   <article>
     <h3>AS403102 SLEEPTIME-NETWORK</h3>
-    <p>AS403102 SLEEPTIME-NETWORK is a multihomed autonomous system upstreamed at Tritan and Route64. I run BGP with BIRD from a Debian server, with local‐preference and AS‐path prepending to steer traffic and fail over automatically. I secured routing with IRR route6/aut‐num/as‐set objects and RPKI ROAs, meeting upstream filtering requirements and rejecting RPKI‐invalid routes.</p>
+    <p>AS403102 SLEEPTIME-NETWORK is a multihomed autonomous system upstreamed at Tritan and Route64. I run BGP with BIRD from a Debian server, with local‐preference and AS‐path prepending to steer traffic and fail over automatically. I secured routing with IRR route6/aut‐num/as‐set objects and RPKI ROAs, meeting upstream filtering requirements and rejecting RPKI‐invalid routes. Inside it, I operate five public NTP servers, two Tor relays (including an exit relay, with upstream permission and a logging exemption), and my home network.</p>
   </article>
   
   <article>
     <h3>Public NTP and NTS servers</h3>
     <p>A stratum 2 time server in <a href="https://www.ntppool.org/scores/67.215.249.229">pool.ntp.org</a>, serving plain NTP on UDP/123 and NTS on TCP/4460, running chrony on Debian. It currently holds the maximum pool monitoring score of 20.</p>
-    <p>A secondary time server in <a href="https://www.ntppool.org/scores/198.44.55.245">pool.ntp.org</a>, serving plain NTP on UDP/123, also running chrony on Debian.</p>
+    <p>Four other time servers in <a href="https://www.ntppool.org/scores/198.44.55.245">pool.ntp.org</a>, serving plain NTP on UDP/123, also running chrony on Debian.</p>
     <ul>
       <li>Simple stats at <a href="/professional/status">the service status page</a>, detailed stats at <a href="../ntpstats.txt">ntpstats.txt</a></li>
       <li><a href="/personal/ntpuserinfo.html">Information for users</a></li>
-      <li>Around 166 million unique client IP addresses seen, or about one in every 22 routable IPv4 addresses.</li>
+      <li>Around 170 million unique client IP addresses seen, or about one in every 21 routable IPv4 addresses.</li>
       <li>Abusive clients shed with an nftables rate limiter.</li>
     </ul>
   </article>
