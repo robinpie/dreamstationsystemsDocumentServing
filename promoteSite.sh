@@ -373,7 +373,13 @@ if [ -d "$ROOT/statusSample" ]; then
 	# A host is added by: a line here, a line in statusPull.tmpfiles.conf,
 	# its pinned key in ~statuspull/.ssh/known_hosts (one-time, by hand), and
 	# a section in status.cgi's @REMOTES. ntpstatsgen has its own list.
-	PULL_HOSTS="starport thecomicshop"
+	#
+	# stadium (an edge router) deliberately does NOT accept this box's robin
+	# key, so the ship below cannot reach it: after a change to
+	# statusSample/remote/ it warns, and the directory has to be installed
+	# from thecomicshop instead (configNotes/stadium.txt). The pull itself
+	# only needs the statuspull key and works normally.
+	PULL_HOSTS="starport thecomicshop mindcrash stadium"
 
 	# Here: statusPull@<host>, which fetches each host's figures over SSH once
 	# a minute. The statuspull user, its key and its pinned known_hosts are

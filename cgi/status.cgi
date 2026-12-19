@@ -90,6 +90,11 @@ my @REMOTES = (
 	{ name => 'thecomicshop',
 	  hw   => 'bare metal, Intel Celeron 3215U (2&nbsp;cores), 4&nbsp;GB RAM',
 	  pool => 'https://www.ntppool.org/scores/23.167.20.225' },
+	# mindcrash and stadium: add `pool` once they are registered in the pool.
+	{ name => 'mindcrash',
+	  hw   => 'bare metal, AMD Ryzen 7 2700X (8&nbsp;cores), 16&nbsp;GB RAM' },
+	{ name => 'stadium',
+	  hw   => 'Tritan 4&nbsp;vCPU, 4&nbsp;GB RAM' },
 );
 
 # Disk graph geometry, in user units of a fixed viewBox. The rendered SVG is
@@ -1199,7 +1204,8 @@ CSS
 	#
 	# One section each rather than extra columns: the servers are not peers
 	# (starport is stratum 3, syncs only to dreamstation, is not in the pool;
-	# thecomicshop syncs to the public pool and is in it), and the figures
+	# thecomicshop syncs to the public pool and is in it; mindcrash and
+	# stadium sync to fixed stratum 1-3 servers), and the figures
 	# come from a different collector (ntpstatsgen via the pull, not a local
 	# sweep). Only figures that collector actually measures are shown. The
 	# pool link only for hosts that have a pool score to link to.
