@@ -369,6 +369,25 @@ Same certificate, same content, same blast radius (deliberately NOT merged with 
                                                        its own at the registrar,
                                                        and without this file the
                                                        catchall 444s it.
+  /etc/nginx/sites-available/chatgzipt.dreamstation.systems
+                                                     — ChatGZIPT, the static
+                                                       browser app (wasm,
+                                                       corpora, js), root
+                                                       /srv/chatgzipt, rsynced
+                                                       there by promote from
+                                                       the repo's
+                                                       staticish/http/chatgzipt.dreamstation.systems/
+                                                       (no staging). ONE server
+                                                       block on both :80 and
+                                                       :443, like
+                                                       modernmotherfuckingwebsite.
+                                                       Own cert (issued
+                                                       2026-12-19 via certbot
+                                                       webroot /srv/http), for
+                                                       the same reason as
+                                                       grandexchange's; hence
+                                                       an acme-challenge
+                                                       location rooted there.
   /etc/nginx/sites-available/bare-ip                 — server_name
                                                        67.215.249.229; serves
                                                        the site to anyone who
@@ -467,6 +486,7 @@ THE CONFIG ITSELF IS ALSO VERSIONED, and the same rule applies to it. Every hand
     fhs/etc/nginx/sites-available/dreamstation.systems
     fhs/etc/nginx/sites-available/fortunes.dreamstation.systems
     fhs/etc/nginx/sites-available/grandexchange.dreamstation.systems
+    fhs/etc/nginx/sites-available/chatgzipt.dreamstation.systems
     fhs/etc/nginx/sites-available/hansendiscountelectronics.com
     fhs/etc/nginx/sites-available/modern-motherfucking-website.dreamstation.systems
     fhs/etc/nginx/sites-available/modernmotherfuckingwebsite.dreamstation.systems

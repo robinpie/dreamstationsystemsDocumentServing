@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works — ChatGZIPT</title>
+<link rel="icon" href="theme/gzip.png">
+<link rel="stylesheet" href="theme/palette.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page" data-ws="1">
+<div class="window">
+  <header class="titlebar"><h1>ChatGZIPT — How it works</h1></header>
+  <div class="client">
+    <main>
+      <article>
+        <h2>How it works</h2>
+        <p>gzip makes text smaller by replacing anything it has seen before with a short “pointer”: go back this far, copy this much. Text that resembles what came before compresses well. So you can give gzip some reading material, show it several ways to continue, and keep the one that adds the least to the compressed size. That makes it a predictive language model!</p>
+        <p>The idea is Nathan Barry’s, from <a href="https://nathan.rs/posts/gzip-lm/">Can gzip be a language model?</a> For more earlier experiments with it, read my gzipt blog post: <a href="https://dreamstation.systems/personal/gzipt.html">Playing with the language modeling abilities of gzip</a>.</p>
+
+        <h3>Scoring</h3>
+        <p>Here is what some replies to “How do I learn guitar?” cost in the Assistant context, at gzip-9. Before any reply, the window compresses to 12,374 bytes.</p>
+        <div class="table"><table>
+          <thead><tr><th scope="col">Continuation</th><th scope="col">Cost in bits</th><th scope="col">Total bytes</th></tr></thead>
+          <tbody>
+            <tr><td>Learning guitar</td><td>36</td><td>12,378</td></tr>
+            <tr><td>Guitar learning</td><td>46</td><td>12,379</td></tr>
+            <tr><td>Learning to play</td><td>53</td><td>12,380</td></tr>
+            <tr><td>Learning banjo</td><td>54</td><td>12,380</td></tr>
+            <tr><td>xq7 Zv!kw9Rj#p2</td><td>136</td><td>12,391</td></tr>
+          </tbody>
+        </table></div>
+        <p>gzip’s output is a whole number of bytes, so close candidates tie, like the last two sensible ones above. Improving on my previous implementation, ChatGZIPT reads the size in bits instead, before it would be rounded up.</p>
+        <p>In ChatGZIPT, it doesn’t always take the cheapest. “Temperature”, roughly analogous with temperature in modern large language models, probabalistically decides how often it settles for something worse. At 0.5, a candidate one byte more expensive than the best is about a seventh as likely to be picked, and at 0 it never is.</p>
+
+        <h3>32 kibibytes of context</h3>
+        <p>gzip can only look back 32,768 bytes, and the Assistant has 1.4 MB of chats to read. So each time you send a message, gzip first picks its own reading: your message is compressed after each of the 2,726 chats in turn, and the chats that make it cheapest go in the window, up to about 28 KB. For the guitar question, that is 56 of them. Since this is the only way that gzip knows anything about language, this is analogous to both the context window and training data.</p>
+        <p>The window is laid out in this order:</p>
+        <ol>
+          <li>the chosen chats, with the closest match last, since nearby text is cheaper to copy</li>
+          <li>up to 2,400 bytes of your conversation so far</li>
+          <li>your message</li>
+          <li>the last 80 bytes of the reply being written</li>
+        </ol>
+        <p>The reply is cut to 80 bytes because the cheapest thing to say is whatever you just said. If gzip could see all of its own output, it would quickly start repeating itself.</p>
+
+        <h3>Writing a reply</h3>
+        <p><strong>Remix phrases</strong> is the default mode. It takes the last few bytes of the reply, finds everywhere they appear in the window, and collects the few bytes that came next each time. gzip scores those snippets, one is added, and it starts over. Every snippet is something gzip has read, which is why it tends to be an incoherent collection of correctly‐spelled things.</p>
+        <p>The <strong>pure gzip</strong> mode does not lean on remixing existing phrases. It tries every character it has seen, keeps the 32 cheapest results, and extends each of those by every character again. After 24 rounds it commits to one and begins the next 24. This is called a beam search.</p>
+        <p>In both modes, a reply ends when the chosen continuation contains the marker that starts a new message (or hits the length limit).</p>
+
+        <h3>Games</h3>
+        <p>In chess, the window is comprised of the games with similar openings to yours, and gzip scores every legal move as the next bit of text. Longer moves get a small discount so that it doesn’t just favor ones with short names. The rules come from chess.js.</p>
+        <p>In Rock Paper Scissors, the window is comprised of your past moves. gzip sees which move would compress best next, then plays whatever beats it. It can be surprisingly hard to be unpredictable!</p>
+
+        <h3>Is it really gzip?</h3>
+        <p>Yes. This demo runs zlib 1.3.1 unmodified and compiled to WebAssembly. Compressing 28 KB from scratch for every candidate would be really slow, so a function I added alongside it reads the window once, tries a candidate, notes the size, and undoes it.</p>
+        <p>Press “Show the working” under any reply to see which parts were copied, and from where.</p>
+      </article>
+      <div class="row"><a class="btn" href="./">Close</a></div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

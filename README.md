@@ -18,6 +18,7 @@ Some scripting and layout is AI-assisted, and there’s some AI‐slop documenta
 │   ├── http/
 │   │   ├── dreamstation.systems/
 │   │   ├── modernmotherfuckingwebsite.dreamstation.systems/                                                                               [CC0-1.0]
+│   │   ├── chatgzipt.dreamstation.systems/
 │   │   └── hansendiscountelectronics.com/
 │   ├── gopher/
 │   │   └── dreamstation.systems/

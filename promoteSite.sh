@@ -8,6 +8,7 @@
 #   staticish/gemini/dreamstation.systems/          -> /srv/gemini         molly-brown doc root (Spartan too)
 #   staticish/http/modernmotherfuckingwebsite.dreamstation.systems/ -> /srv/modernmotherfuckingwebsite  its own vhost
 #   staticish/http/hansendiscountelectronics.com/ -> /srv/hansendiscountelectronics.com  its own vhost
+#   staticish/http/chatgzipt.dreamstation.systems/ -> /srv/chatgzipt  its own vhost
 #   statusSample/    -> /usr/local/bin + units  the status page's other half
 #   statusSample/remote/ -> each PULL_HOSTS box, over SSH  the remote hosts' sampler
 #   fhs/etc/nginx/           -> /etc/nginx          vhosts and snippets
@@ -60,6 +61,7 @@ same() {
 NGINX_SITES=(
 	000-default-catchall
 	bare-ip
+	chatgzipt.dreamstation.systems
 	dreamstation.systems
 	fortunes.dreamstation.systems
 	grandexchange.dreamstation.systems
@@ -336,6 +338,18 @@ if [ -d "$ROOT/staticish/http/hansendiscountelectronics.com" ]; then
 		--chown=root:root --chmod=D755,F644 \
 		"$ROOT/staticish/http/hansendiscountelectronics.com/" /srv/hansendiscountelectronics.com/
 	echo "Promoted staticish/http/hansendiscountelectronics.com/ → /srv/hansendiscountelectronics.com"
+fi
+
+# ------------------------------------------------- chatgzipt.dreamstation.systems
+#
+# The static ChatGZIPT app (wasm + corpora + js), served by its own vhost
+# (fhs/etc/nginx/sites-available/chatgzipt.dreamstation.systems). Same deal as
+# modernmotherfuckingwebsite above.
+if [ -d "$ROOT/staticish/http/chatgzipt.dreamstation.systems" ]; then
+	sudo rsync -a --delete \
+		--chown=root:root --chmod=D755,F644 \
+		"$ROOT/staticish/http/chatgzipt.dreamstation.systems/" /srv/chatgzipt/
+	echo "Promoted staticish/http/chatgzipt.dreamstation.systems/ → /srv/chatgzipt"
 fi
 
 # --------------------------------------------------------------- statusSample

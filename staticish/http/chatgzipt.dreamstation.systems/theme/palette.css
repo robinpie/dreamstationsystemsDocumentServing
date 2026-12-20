@@ -1,0 +1,57 @@
+/* Made by tools/cde_theme.py from CDE's Default palette. */
+@font-face { font-family: "HP System Small"; font-weight: 400; src: url(system-small.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "HP System"; font-weight: 400; src: url(system.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "HP User"; font-weight: 400; src: url(user.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "HP User"; font-weight: 700; src: url(user-bold.woff2) format("woff2"); font-display: block; }
+:root {
+  --active-bg: #eda870;
+  --active-fg: #ffffff;
+  --active-ts: #f7d9c0;
+  --active-bs: #7d593b;
+  --active-sc: #c98e5f;
+  --inactive-bg: #999999;
+  --inactive-fg: #ffffff;
+  --inactive-ts: #d1d1d2;
+  --inactive-bs: #4e4e4e;
+  --inactive-sc: #828282;
+  --text-bg: #686f82;
+  --text-fg: #ffffff;
+  --text-ts: #babdc6;
+  --text-bs: #31353e;
+  --text-sc: #585e6e;
+  --primary-bg: #c6b2a8;
+  --primary-fg: #000000;
+  --primary-ts: #e7deda;
+  --primary-bs: #6a605a;
+  --primary-sc: #a8988f;
+  --secondary-bg: #4992a7;
+  --secondary-fg: #ffffff;
+  --secondary-ts: #adced7;
+  --secondary-bs: #244953;
+  --secondary-sc: #3e7c8d;
+  --panel-bg: #93abbf;
+  --panel-fg: #ffffff;
+  --panel-ts: #d0dae3;
+  --panel-bs: #4e5a65;
+  --panel-sc: #7d91a2;
+  --ws1-bg: #8998aa;
+  --ws1-fg: #ffffff;
+  --ws1-ts: #cad1d9;
+  --ws1-bs: #464d56;
+  --ws1-sc: #748190;
+  --ws2-bg: #c6b2a8;
+  --ws2-fg: #000000;
+  --ws2-ts: #e7deda;
+  --ws2-bs: #6a605a;
+  --ws2-sc: #a8988f;
+  --ws3-bg: #4992a7;
+  --ws3-fg: #ffffff;
+  --ws3-ts: #adced7;
+  --ws3-bs: #244953;
+  --ws3-sc: #3e7c8d;
+  --ws4-bg: #b7878d;
+  --ws4-fg: #ffffff;
+  --ws4-ts: #dfc9cc;
+  --ws4-bs: #5d4447;
+  --ws4-sc: #9b7277;
+}

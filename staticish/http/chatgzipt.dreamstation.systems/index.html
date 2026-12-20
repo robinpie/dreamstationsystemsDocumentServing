@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGZIPT</title>
+<meta name="description" content="Chat with gzip. No neural network, no training: just a compressor from the 90s, in your browser.">
+<link rel="icon" href="theme/gzip.png">
+<link rel="preload" href="theme/system.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="theme/user.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="theme/palette.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body data-ws="1">
+
+<div class="window" id="window">
+  <header class="titlebar">
+    <button id="win-menu" class="tb menu" aria-label="Window menu"></button>
+    <h1 id="title">ChatGZIPT</h1>
+    <button id="win-min" class="tb min" aria-label="Minimize"></button>
+    <button id="win-max" class="tb max" aria-label="Maximize"></button>
+  </header>
+  <div class="client">
+    <div class="menubar" role="menubar" aria-label="Application menu">
+      <button data-menu="file"><u>F</u>ile</button>
+      <button id="note-button">Note from the creator</button>
+      <button data-menu="help" class="last"><u>H</u>elp</button>
+    </div>
+    <div class="work">
+      <main>
+        <div id="talk">
+        <div class="scrolled" id="chat">
+          <div id="scroll" tabindex="0" role="region" aria-label="Conversation">
+            <section id="hello" aria-labelledby="hello-title"></section>
+            <div id="log" role="log" aria-live="off"></div>
+            <p id="status" role="status">Starting the compressor…</p>
+          </div>
+        </div>
+        <section id="panel" aria-label="Game" hidden></section>
+        </div>
+        <form id="form">
+          <label for="input" id="input-label" class="sr-only">Message</label>
+          <textarea id="input" rows="3" placeholder="Message ChatGZIPT" disabled></textarea>
+          <div class="row">
+            <span class="default"><button id="send" disabled>Send</button></span>
+            <button type="button" id="new">New Chat</button>
+            <button type="button" id="tune" aria-expanded="false" aria-controls="pane">Settings…</button>
+          </div>
+        </form>
+      </main>
+      <aside id="pane" aria-label="Settings">
+        <div class="scrolled flat">
+          <div id="pane-scroll">
+            <h2 id="ctx-label">Context</h2>
+            <nav id="contexts" aria-labelledby="ctx-label"></nav>
+            <button type="button" id="show-context" data-hint="Read the entire corpus for this context.">Show context</button>
+            <div class="field" id="level"><span id="level-label">Model</span></div>
+            <div id="settings"></div>
+            <button type="button" id="done">Close</button>
+          </div>
+        </div>
+        <button type="button" id="recommended" data-hint="Puts every setting back to what suits each context." disabled>Recommended Settings</button>
+      </aside>
+    </div>
+    <footer class="foot">
+      <p id="hint">ChatGZIPT can make mistakes. It is gzip.</p>
+      <div id="meter" role="progressbar" aria-label="Context window used" aria-valuemin="0" aria-valuemax="32768" aria-valuenow="0" title="DEFLATE can only look back 32,768 bytes"><span id="meter-text"></span><i aria-hidden="true"><b id="meter-bar"></b></i></div>
+    </footer>
+  </div>
+</div>
+
+<dialog id="context-dialog" class="window context-window" aria-labelledby="context-title">
+  <header class="titlebar">
+    <h1 id="context-title">Context</h1>
+  </header>
+  <div class="client">
+    <p id="context-meta"></p>
+    <div class="scrolled">
+      <pre id="context-text" tabindex="0" role="region" aria-label="Context text"></pre>
+    </div>
+    <div class="row"><button type="button" id="context-close">Close</button></div>
+  </div>
+</dialog>
+
+<dialog id="note-dialog" class="window note-window" aria-labelledby="note-title">
+  <header class="titlebar">
+    <h1 id="note-title">Note from the creator</h1>
+  </header>
+  <div class="client">
+    <aside lang="en">I’m an IT student graduating in <time datetime="2027-05">May 2027</time> and I’m looking for work. <a href="https://dreamstation.systems/resume.html">Résumé</a></aside>
+    <div class="row"><button type="button" id="note-close">Close</button></div>
+  </div>
+</dialog>
+
+<div id="icons"></div>
+
+<div id="front" role="toolbar" aria-label="Front Panel">
+  <div class="handle"><button id="front-menu" class="tb menu" aria-label="Front Panel menu"></button></div>
+  <div class="box" id="front-left"></div>
+  <div class="switch">
+    <img id="busy" src="theme/busy-off.png" alt="" width="24" height="24"><a href="https://dreamstation.systems/" aria-label="Exit to dreamstation.systems" data-tip="Exit"><img src="theme/exit.png" alt="" width="24" height="24"></a>
+  </div>
+  <div class="box" id="front-right"></div>
+  <div class="handle"><button id="front-min" class="tb min" aria-label="Minimize the Front Panel"></button></div>
+</div>
+</body>
+</html>
