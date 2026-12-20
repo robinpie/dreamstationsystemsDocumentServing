@@ -11,6 +11,39 @@
 <link rel="stylesheet" href="theme/palette.css">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="js/app.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://chatgzipt.dreamstation.systems/#website",
+      "name": "ChatGZIPT",
+      "url": "https://chatgzipt.dreamstation.systems/"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://chatgzipt.dreamstation.systems/#app",
+      "name": "ChatGZIPT",
+      "url": "https://chatgzipt.dreamstation.systems/",
+      "description": "Chat, play chess, and play RPS with gzip. Candidate continuations are scored by how many bits they add to a DEFLATE stream, with no neural network or training.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web browser",
+      "browserRequirements": "Requires WebAssembly and Web Workers",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/robinpie/chatgzipt",
+      "author": {
+        "@type": "Person",
+        "name": "robinpie",
+        "url": "https://dreamstation.systems/"
+      },
+      "isPartOf": { "@id": "https://chatgzipt.dreamstation.systems/#website" }
+    }
+  ]
+}
+</script>
 </head>
 <body data-ws="1">
 
