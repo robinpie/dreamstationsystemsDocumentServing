@@ -32,6 +32,12 @@ oboe        url=https://github.com/OboeLang/oboe
 sushii      url=https://sushii64.com/
 nnycap      url=https://nnycap.neocities.org/
 fervor      url=https://fervor.diy/ gemini.label=https://fervor.diy
+figblue     url=https://fig.blue/ gemini.label=https://fig.blue/
+nickblack   url=https://nick-black.com/dankwiki/index.php/Hack_on \
+            gemini.label=https://nick-black.com/dankwiki/index.php/Hack_on
+skeptrune   url=https://www.skeptrune.com/ gemini.label=https://www.skeptrune.com/
+infected    url=https://blog.infected.systems/ gemini.label=https://blog.infected.systems/
+thorstenball url=https://thorstenball.com/ gemini.label=https://thorstenball.com/
 mail        html=mailto:robin@dreamstation.systems gemini=- gopher=-
 blogpage    html=/personal/blog.html gemini=/blog/ gopher=/blog
 statuspage  html=/professional/status \
@@ -110,6 +116,11 @@ please [send me an {html:📧}email](@mail), even just to say hi! i love hearing
 
 @ gemini.col=32 gopher.tight=1
 => [https://fervor.diy/](@fervor)
+=> [https://fig.blue/](@figblue)
+=> [https://nick-black.com/dankwiki/index.php/Hack_on](@nickblack)
+=> [https://www.skeptrune.com/](@skeptrune)
+=> [https://blog.infected.systems/](@infected)
+=> [https://thorstenball.com/](@thorstenball)
 
 ::: only gemini gopher
 @ indent=0 gopher.blank=3

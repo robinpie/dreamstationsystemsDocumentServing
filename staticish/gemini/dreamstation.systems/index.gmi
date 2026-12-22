@@ -56,6 +56,11 @@ discord: g9ij
 ## other sites i think are cool
 
 => https://fervor.diy/             https://fervor.diy
+=> https://fig.blue/               https://fig.blue/
+=> https://nick-black.com/dankwiki/index.php/Hack_on   https://nick-black.com/dankwiki/index.php/Hack_on
+=> https://www.skeptrune.com/      https://www.skeptrune.com/
+=> https://blog.infected.systems/  https://blog.infected.systems/
+=> https://thorstenball.com/       https://thorstenball.com/
 
 ```
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::

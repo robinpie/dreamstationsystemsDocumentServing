@@ -95,6 +95,11 @@ o [pana e {html:📧}lipu linluwi tawa mi](@mail) a! sina wile toki e “toki!�
 
 @ gemini.col=32 gopher.tight=1
 => [https://fervor.diy/](@fervor)
+=> [https://fig.blue/](@figblue)
+=> [https://nick-black.com/dankwiki/index.php/Hack_on](@nickblack)
+=> [https://www.skeptrune.com/](@skeptrune)
+=> [https://blog.infected.systems/](@infected)
+=> [https://thorstenball.com/](@thorstenball)
 
 ::: only gemini gopher
 @ indent=0 gopher.blank=3
