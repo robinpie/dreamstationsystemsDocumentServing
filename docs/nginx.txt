@@ -557,9 +557,25 @@ CERTIFICATE (dreamstation.systems lineage)
 authenticator = webroot, webroot_path = /srv/http. 4 SANs:
   dreamstation.systems, mta-sts.dreamstation.systems, openpgpkey.dreamstation.systems, www.dreamstation.systems
 
+All nine current lineages (this one, fortunes, grandexchange, openget,
+chatgzipt, both modern* names, hansendiscountelectronics.com and staging) are
+ECDSA P-384 (secp384r1) as of 2026-12-23 (were P-256). Changed in place with:
+  sudo certbot reconfigure -n --cert-name <name> --elliptic-curve secp384r1
+  sudo certbot renew -n --cert-name <name> --force-renewal --new-key --no-random-sleep-on-renew
+reconfigure does a staging dry run and only saves the renewal config; the forced
+renew issues the new key now. --no-random-sleep-on-renew is needed in scripts
+because non-tty renew sleeps up to 480s otherwise. Certbot's default for a NEW
+lineage is still P-256, so pass --key-type ecdsa --elliptic-curve secp384r1 to
+any new certbot certonly. Let's Encrypt issues ECDSA on P-256/P-384 only.
+Verify with: sudo openssl x509 -in /etc/letsencrypt/live/<name>/cert.pem -noout -text | grep -E 'Public-Key|ASN1 OID'
+
+The two molly-brown self-signed Gemini certs (dreamstation.crt and onion.crt)
+were regenerated P-384 the same day; see ~/configNotes/gemini.txt and onion.txt.
+
 To expand again:
   sudo certbot certonly --webroot -w /srv/http \
     --cert-name dreamstation.systems --expand \
+    --key-type ecdsa --elliptic-curve secp384r1 \
     -d dreamstation.systems -d www.dreamstation.systems \
     -d mta-sts.dreamstation.systems -d openpgpkey.dreamstation.systems
 
