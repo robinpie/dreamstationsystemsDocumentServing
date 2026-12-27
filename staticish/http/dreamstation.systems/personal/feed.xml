@@ -3,13 +3,135 @@
   <title>robin’s blog</title>
   <subtitle>the least consistent blog on the W3</subtitle>
   <id>https://dreamstation.systems/personal/blog.html</id>
-  <updated>2026-12-17T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <link rel="alternate" type="text/html" href="https://dreamstation.systems/personal/blog.html"/>
   <link rel="self" type="application/atom+xml" href="https://dreamstation.systems/personal/feed.xml"/>
   <author>
     <name>robin</name>
     <email>robin@dreamstation.systems</email>
   </author>
+  <entry>
+    <title>Running a website and an NTP server on a 30‐year‐old Pentium MMX laptop over a 115,200 baud serial line</title>
+    <id>https://dreamstation.systems/personal/leakypiping.html</id>
+    <link rel="alternate" type="text/html" href="https://dreamstation.systems/personal/leakypiping.html"/>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary type="text">Blog mirror of another thing</summary>
+    <content type="html">&lt;p class="dateline"&gt;&lt;time datetime="2026-12-27"&gt;2026-12-27&lt;/time&gt;&lt;/p&gt;
+
+    &lt;p&gt;I just launched another small website. Go to &lt;a href="https://leakypiping.dreamstation.systems/"&gt;https://leakypiping.dreamstation.systems/&lt;/a&gt; to check out the canonical version.&lt;/p&gt;
+
+    &lt;p&gt;The text of it is embedded below:&lt;/p&gt;
+
+    &lt;p&gt;Okay, I know “this web server runs on something weird” is a played out genre on indie blogs and novelty websites. But there’s a couple reasons I wanted to do one of these:&lt;/p&gt;
+
+    &lt;ol&gt;
+      &lt;li&gt;I really enjoy the hardware.&lt;/li&gt;
+      &lt;li&gt;I don’t want to “cheat”.&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;h2&gt;The ThinkPad 385ED&lt;/h2&gt;
+
+    &lt;p&gt;I really like ThinkPads. I massively prefer the …&lt;a href="https://xkcd.com/243/"&gt;nub mouse&lt;/a&gt; over touchpads, and the hardware (especially on older ones) is very hackable. I own several 2000s–modern ThinkPads and my daily drivers are my T60 (2006) for simple things and a T14 Gen 1 (2020) for things that require a little more power.&lt;/p&gt;
+
+    &lt;p&gt;A while ago, I also got my hands on a ThinkPad 385ED (1997) from a friend of a friend.&lt;/p&gt;
+
+    &lt;p&gt;It’s a really nice machine for retro appeal: It’s been maxed out to the 80 MB of RAM it can support (as opposed to the stock 16 MB) but still has its stock 3 GB hard drive and the 166 MHz Pentium MMX it came with. It’s also in beautiful condition:&lt;/p&gt;
+
+    &lt;figure&gt;
+      &lt;img src="https://dreamstation.systems/personal/385ed.avif" alt="ThinkPad 385ED laptop" width="332" height="442"&gt;
+      &lt;figcaption&gt;The ThinkPad 385ED.&lt;/figcaption&gt;
+    &lt;/figure&gt;
+
+    &lt;h2&gt;Not cheating&lt;/h2&gt;
+
+    &lt;p&gt;To clarify “I don’t want to “cheat””: If you’re on &lt;a href="https://leakypiping.dreamstation.systems/"&gt;https://leakypiping.dreamstation.systems/&lt;/a&gt;, the HTML you’re reading was encrypted and served by a 166 MHz Pentium MMX and sent over end‐to‐end native IPv6 or IPv4 over PPP over a null modem cable. So many of these “web servers on something weird” are just origins behind a CDN, and that feels way less fun to me! There’s not even NAT or a firewall, the only thing between this and my BGP box is one dumb router.&lt;/p&gt;
+
+    &lt;h2&gt;Choosing an OS&lt;/h2&gt;
+
+    &lt;p&gt;Something remarkable about this generation of computers is that they’re just modern enough to run a modern OS on, but old enough for it to be painful. The 386 was dropped from Linux years ago, the 486 is somewhere along the chopping block process if I remember correctly, but the Pentium MMX still sits above the baseline requirements for x86 Linux builds.&lt;/p&gt;
+
+    &lt;p&gt;I expected to have to run something like NetBSD, but it turns out that Linux really was the better choice.&lt;/p&gt;
+
+    &lt;ul&gt;
+      &lt;li&gt;Linux still has Advanced Power Management (before ACPI existed, this is the thing that implemented suspend), but NetBSD doesn’t.&lt;/li&gt;
+      &lt;li&gt;Sound (the CS4236B) seems to work more automagically on Linux than on NetBSD. On NetBSD, &lt;code&gt;GENERIC&lt;/code&gt;’s &lt;code&gt;wss0&lt;/code&gt; defaults to port &lt;code&gt;0x530&lt;/code&gt;, IRQ 10, but &lt;a href="https://www.thinkwiki.org/wiki/Category:385ED"&gt;ThinkWiki gives port 0x534, IRQ 5, DMA 1/0 for the 385ED’s sound chip&lt;/a&gt;. I’d need to set those by hand and Quick Boot might break it. (Remember having to think about IRQs?) Meanwhile, Linux still has &lt;code&gt;snd-cs4236&lt;/code&gt; and the module parameters in the ThinkWiki line seem to match what Linux is expecting, so it should just work. This doesn’t matter too much for a server, but I like to hear terminal bells and such while I’m working on it.&lt;/li&gt;
+      &lt;li&gt;Linux still has the &lt;code&gt;neofb&lt;/code&gt; driver for framebuffer video and it explicitly lists the 385ED’s NM2093, but the NetBSD situation is less clear.&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;p&gt;Unfortunately, I don’t think any modern OS still supports IrDA, the weird infrared data transfer thing in it.&lt;/p&gt;
+
+    &lt;p&gt;I considered installing something contemporary (Windows NT 4?), but this machine is internet‐facing and I’m not confident in my ability to lock down an unsupported OS enough to make that practical. Plus, I want to run modern userland software on it too, and “compile modern software to not need &lt;code&gt;CMOV&lt;/code&gt;” is a lot less painful than “compile modern software for Windows NT 4”.&lt;/p&gt;
+
+    &lt;p&gt;So, Linux. Which Linux? I could have vibed a Buildroot or whatever, but I wanted to see if a Real Distro™ would work. The vast majority of distros don’t support x86 CPUs without &lt;code&gt;CMOV&lt;/code&gt; anymore, but there is one that still does out of the box:&lt;/p&gt;
+
+    &lt;h3&gt;Slackware&lt;/h3&gt;
+
+    &lt;p&gt;Although &lt;a href="https://www.slackware.com/"&gt;Slackware&lt;/a&gt; still targets i586, the official installer ISO is a bit unsuitable for this box for a few reasons.&lt;/p&gt;
+
+    &lt;ul&gt;
+      &lt;li&gt;The official installer cannot run in 80 MB of RAM, one of the major RAM‐eaters being that packages are compressed with a 64 MiB xz dictionary.&lt;/li&gt;
+      &lt;li&gt;The installer does not fit on a CD, by a few hundred megabytes.&lt;/li&gt;
+      &lt;li&gt;&lt;del&gt;The 385ED does not support CD boot.&lt;/del&gt; Maybe it does in an incredibly flaky way? Either way, using a helper floppy is way less painful.&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;p&gt;To solve this, I built a custom cut‐down installer. I:&lt;/p&gt;
+
+    &lt;ul&gt;
+      &lt;li&gt;Cut out all the stuff I’m not going to use (e.g. EFI stuff, SMP kernels, LVM, RAID, LUKS, and a handful of userland softwares I’m not going to use).&lt;/li&gt;
+      &lt;li&gt;Cut out some userland software I am going to use, but can be installed later.&lt;/li&gt;
+      &lt;li&gt;Repacked everything else with an 8 MiB dictionary&lt;/li&gt;
+      &lt;li&gt;Set up some tooling to use SLIP in the installer (we use PPP in production, but SLIP is easier for the installer)&lt;/li&gt;
+      &lt;li&gt;Used &lt;a href="https://www.plop.at/en/bootmanagers.html"&gt;Plop Boot Manager&lt;/a&gt; on a floppy disk to boot and hand off to the CD.&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h2&gt;Why serial?&lt;/h2&gt;
+
+    &lt;p&gt;The 385ED has four avenues of I/O that could plausibly carry TCP/IP: a PCMCIA slot, a serial port, a parallel port, and IrDA.&lt;/p&gt;
+
+    &lt;ol&gt;
+      &lt;li&gt;Due to the lack of drivers I mentioned, IrDA is out.&lt;/li&gt;
+      &lt;li&gt;I don’t have any PCMCIA cards or a parallel cable. I could just get an Ethernet PCMCIA card, but dealing with weird constraints is fun 😁&lt;/li&gt;
+      &lt;li&gt;My router has several serial ports!&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;p&gt;Both my router and the 385ED support at most the unofficially official 115,200 baud rate for serial, so that’s what we’re dealing with.&lt;/p&gt;
+
+    &lt;h2&gt;Tuning the web server&lt;/h2&gt;
+
+    &lt;p&gt;I decided to go with &lt;a href="https://nginx.org/"&gt;nginx&lt;/a&gt; for the web server.&lt;/p&gt;
+
+    &lt;ol&gt;
+      &lt;li&gt;It’s very performant and supports the features I want.&lt;/li&gt;
+      &lt;li&gt;I expect the main struggle will be RAM usage. I tested the RAM usage of a few web servers, and other than dedicated “lightweight” web servers like &lt;a href="https://www.lighttpd.net/"&gt;lighttpd&lt;/a&gt;, nginx used the least RAM. Under the load of 10 connections downloading files over HTTP/3, nginx uses 29 MB of RAM, or 11.6 MB over HTTP/2.&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;p&gt;It’s not in the official Slackware repos (Apache is their web server of choice), but there is a &lt;a href="https://slackbuilds.org/repository/15.0/network/nginx/"&gt;SlackBuilds for nginx&lt;/a&gt;.&lt;/p&gt;
+
+    &lt;h3&gt;HTTP/1.1 🆚 HTTP/2 🆚 HTTP/3&lt;/h3&gt;
+
+    &lt;p&gt;I tested all of them, and the differences in the amount of data sent for such a simple site like this are minimal, and which one wins flips based on a million factors. HTTP/3 does use much more RAM, but the network will definitely bottleneck before that becomes a problem. This site supports all of them.&lt;/p&gt;
+
+    &lt;h3&gt;TLS&lt;/h3&gt;
+
+    &lt;p&gt;Contrary to what you might think, the CPU work of TLS is not a problem. Although spinning up a new connection with a P-384 signature admittedly takes a while (about 200 ms of CPU time), I can encrypt tens of megabits per second of bulk throughput — clearly not the bottleneck compared to our 115 kbps link.&lt;/p&gt;
+
+    &lt;p&gt;Nevertheless, we optimize, it’s nice to keep cool. We prefer &lt;code&gt;TLS_CHACHA20_POLY1305_SHA256&lt;/code&gt; but support &lt;code&gt;TLS_AES_128_GCM_SHA256&lt;/code&gt; and &lt;code&gt;TLS_AES_256_GCM_SHA384&lt;/code&gt;. The Pentium MMX’s integer multiplication is nothing to phone home about, but it still beats the hell out of AES on unsuitable hardware.&lt;/p&gt;
+
+    &lt;h3&gt;Compression&lt;/h3&gt;
+
+    &lt;p&gt;Obviously, on‐the‐fly compression would bring the Pentium MMX to its knees, but it would really help the network. Since this is a static site, we just compress beforehand and serve compressed files straight off the disk. Nginx has support for static gzip compression out of the box, and we can glue on brotli using the &lt;a href="https://github.com/google/ngx_brotli"&gt;&lt;code&gt;ngx_brotli&lt;/code&gt;&lt;/a&gt; module. I considered also adding zstd; however, the available static zstd modules for Nginx seem a little mangy and undermaintained, and brotli comes out smaller at extremely high compression levels anyway (and I don’t care about how long things take to compress since I’m only doing it once).&lt;/p&gt;
+
+    &lt;h3&gt;The site content itself&lt;/h3&gt;
+
+    &lt;p&gt;Obviously, we don’t ship heavy images, or any webfonts or JavaScript. There’s 863 uncompressed bytes of (what I think is 🤪) pretty tasteful, minimal CSS, there’s an image compressed to 3500 bytes with a very aggressive AVIF encoder, and the rest is just simple, clean, modern HTML. I’m not going to re‐count the bytes every time I modify this file, but the whole page including the image above should come out to about 9 KB when compressed — enough for someone to load the page every second, plus some NTP. The &lt;a href="https://leakypiping.dreamstation.systems/opengraph.webp"&gt;OpenGraph image&lt;/a&gt; is a 5,098 byte WebP, and the &lt;a href="https://leakypiping.dreamstation.systems/favicon.svg"&gt;favicon&lt;/a&gt; is a trivial 116 byte SVG.&lt;/p&gt;
+
+    &lt;h2&gt;NTP&lt;/h2&gt;
+
+    &lt;p&gt;I wanted to run something other than a website talking about itself on this box. We also run an NTP server, open to the public and participating in the NTP Pool (&lt;a href="https://www.ntppool.org/scores/2620:c5:d000:a001::385:ed"&gt;IPv6&lt;/a&gt;, &lt;a href="https://www.ntppool.org/scores/23.167.20.237"&gt;IPv4&lt;/a&gt;). No guarantees I’ll keep this up forever, but for now, feel free to set your clocks against &lt;code&gt;leakypiping.dreamstation.systems&lt;/code&gt; (&lt;code&gt;23.167.20.237&lt;/code&gt; or &lt;code&gt;2620:c5:d000:a001::385:ed&lt;/code&gt;)!&lt;/p&gt;
+
+    &lt;p&gt;We run &lt;a href="https://www.ntp.org/"&gt;the classic reference ntpd&lt;/a&gt;. I’m usually more of a &lt;a href="https://chrony-project.org/"&gt;chronyd&lt;/a&gt; guy, but ntpd is what’s readily available in the Slackware repos. I have the “net speed” for this box’s IPs set to 512 Kbit — it doesn’t need to actually be set at or below your link speed, “net speed” in NTP Pool terminology just indicates the proportion of traffic you want routed to you, and the absolute amount of traffic varies wildly.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Port scanners running NTP Pool servers to find live IPv6 hosts</title>
     <id>https://dreamstation.systems/personal/ntpscanners.html</id>

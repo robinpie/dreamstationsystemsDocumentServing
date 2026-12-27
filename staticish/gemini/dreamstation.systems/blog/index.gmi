@@ -1,5 +1,6 @@
 # blog
 
+=> leakypiping.gmi     Running a website and an NTP server on a 30‐year‐old Pentium MMX laptop over a 115,200 baud serial line | 2026-12-27
 => ntpscanners.gmi     Port scanners running NTP Pool servers to find live IPv6 hosts | 2026-12-17
 => pingplace.gmi       pingplace | 2026-12-15
 => dkimdebian.gmi      DKIM was introduced at a very unlucky time; or, happy 20 years of CVE-2008-0166 | 2026-12-05
