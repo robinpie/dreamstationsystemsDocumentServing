@@ -142,7 +142,7 @@ my @SERVICES = (
 	[ 'finger',  'Finger',           79,   'line',  'finger.service',                 ''                                   ],
 	[ 'dict',    'Dictionary (DICT)',2628, 'banner','dictd.service',                  ''                                   ],
 	[ 'ftp',     'FTP archive',      21,   'banner','vsftpd.service',                 ''                                   ],
-	[ 'netbj',   'Network Blackjack',1025,'bj',    'netbj.service',                  '1986 netbj, needs the bj client'    ],
+	[ 'netbj',   'Network Blackjack',1025,'bj',    'netbj.service',                  'my fork of 1986 netbj'    ],
 	[ 'mail',    'Mail',             25,   'banner','postfix.service',                'SMTP, submission, IMAP'             ],
 	[ 'openget', 'OpenGET',          4151, 'http',  'openget.service',                'grandexchange.dreamstation.systems' ],
 	# The onion has no port of its own to probe: tor@onion only dials OUT. So the
