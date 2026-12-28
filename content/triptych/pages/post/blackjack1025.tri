@@ -29,6 +29,8 @@ iana     url=https://www.iana.org/assignments/service-names-port-numbers/service
          label="IANA Service Name and Transport Protocol Port Number Registry"
 netbj    url=https://github.com/jonathanhue/netbj \
          label = Jon’s GitHub repo
+myfork   url=https://github.com/robinpie/modernbj \
+         label= My GitHub repo
 bjmirror url=https://dreamstation.systems/miscStuff/network-blackjack-1986/ html=/miscStuff/network-blackjack-1986/ \
          label="network blackjack (1986), mirrored: source code and Usenet posts"
 mailme   url=mailto:robin@dreamstation.systems \
@@ -125,4 +127,4 @@ I reached out to Jonathan Hue (I’m pretty confident I traced him to the right 
 
 ## **Update: I heard back from Jon! Will share more later.**
 
-I’ve heard back from Jon, and am still waiting on permission to share more, but the code is MIT licensed now, and Jon fixed some stuff preventing it from running on modern systems! [Jon’s repo](@netbj)
+I’ve heard back from Jon, and am still waiting on permission to share more, but the code is MIT licensed now, and Jon fixed some stuff preventing it from running on modern systems! [Jon’s repo](@netbj). [I forked it](@myfork) and added IPv6 some stuff, hardened it a bit, and made it compile against modern ncurses.

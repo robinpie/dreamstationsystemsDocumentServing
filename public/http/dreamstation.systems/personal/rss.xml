@@ -581,7 +581,7 @@ to /etc/services&lt;/pre&gt;
 
     &lt;h2&gt;&lt;strong&gt;Update: I heard back from Jon! Will share more later.&lt;/strong&gt;&lt;/h2&gt;
 
-    &lt;p&gt;I’ve heard back from Jon, and am still waiting on permission to share more, but the code is MIT licensed now, and Jon fixed some stuff preventing it from running on modern systems! &lt;a href="https://github.com/jonathanhue/netbj"&gt;Jon’s repo&lt;/a&gt;&lt;/p&gt;</content:encoded>
+    &lt;p&gt;I’ve heard back from Jon, and am still waiting on permission to share more, but the code is MIT licensed now, and Jon fixed some stuff preventing it from running on modern systems! &lt;a href="https://github.com/jonathanhue/netbj"&gt;Jon’s repo&lt;/a&gt;. &lt;a href="https://github.com/robinpie/modernbj"&gt;I forked it&lt;/a&gt; and added IPv6 some stuff, hardened it a bit, and made it compile against modern ncurses.&lt;/p&gt;</content:encoded>
     </item>
     <item>
       <title>Photos from my 4th generation iPod Touch</title>
