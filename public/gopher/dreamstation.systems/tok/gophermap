@@ -18,11 +18,14 @@ i  - nasin Spartan	fake	(NULL)	0
 i  - nasin Finger (o kepeken: finger @dreamstation.systems)	fake	(NULL)	0
 i  - nasin DICT	fake	(NULL)	0
 i  - poki lipu FTP	fake	(NULL)	0
+i  - musi netbj lon 1025/tcp (lipu ona)	fake	(NULL)	0
 i  - nasin QOTD	fake	(NULL)	0
 i  - nasin Daytime	fake	(NULL)	0
 i  - nasin Echo	fake	(NULL)	0
 i  - nasin Discard	fake	(NULL)	0
 i  - nasin Chargen	fake	(NULL)	0
+i	fake	(NULL)	0
+ilipu ona: /blog/blackjack1025.txt	fake	(NULL)	0
 i	fake	(NULL)	0
 0nasin kepeken pi ilo pana NTP lon dreamstation.systems	/tok/ntpuserinfo.txt	dreamstation.systems	70
 0nanpa pi ilo pana NTP (ilo li sin e ona lon tenpo ale)	/ntpstats.txt	dreamstation.systems	70

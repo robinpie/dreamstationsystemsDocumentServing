@@ -17,11 +17,14 @@ mi jan Apen! mi olin e ilo ThinkPad. mi jan pi toki pona. mi musi kepeken ilo pa
 * nasin Finger (o kepeken: finger @dreamstation.systems)
 * nasin DICT
 * poki lipu FTP
+* musi netbj lon 1025/tcp (lipu ona)
 * nasin QOTD
 * nasin Daytime
 * nasin Echo
 * nasin Discard
 * nasin Chargen
+
+=> /blog/blackjack1025.gmi   lipu ona
 
 => /tok/ntpuserinfo.gmi            nasin kepeken pi ilo pana NTP lon dreamstation.systems
 => /ntpstats.gmi                   nanpa pi ilo pana NTP (ilo li sin e ona lon tenpo ale)

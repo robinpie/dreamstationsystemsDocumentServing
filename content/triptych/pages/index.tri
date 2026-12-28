@@ -44,6 +44,9 @@ statuspage  html=/professional/status \
             gemini=https://dreamstation.systems/professional/status \
             gopher=https://dreamstation.systems/professional/status \
             html.label="status page"
+blackjackpost html=/personal/blackjack1025.html \
+            gemini=/blog/blackjack1025.gmi \
+            gopher=/blog/blackjack1025.txt
 @end
 
 my name is robin! thinkpad enthusiast, tokiponist, computer infra hobbyist.
@@ -66,6 +69,7 @@ my name is robin! thinkpad enthusiast, tokiponist, computer infra hobbyist.
 - finger (try{!html::} `finger @dreamstation.systems`)
 - DICT
 - {html:[a FTP archive](@ftp)}{!html:a FTP archive}
+- network blackjack on 1025/tcp ([the story](@blackjackpost))
 - QOTD
 - Daytime
 - Echo

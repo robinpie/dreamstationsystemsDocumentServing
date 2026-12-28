@@ -8,7 +8,7 @@ html.page_title: lipu pi jan Apen
 description: ni li lipu pi jan Apen. lipu toki li lon. ilo pana li lon: ona li kepeken nasin toki linluwi lili pi tenpo pini. pali mi pi toki ilo li lon kin. ilo ni li kama tan pali ni.
 ---
 
-// nimiCheck: allow viewpoint fontliberator xcaca
+// nimiCheck: allow viewpoint fontliberator xcaca netbj
 @links
 // Only the rows whose label text is English are restated (README: the WHOLE
 // row). Everything else is inherited from content/triptych/pages/index.tri and triptych.conf.
@@ -45,6 +45,7 @@ mi jan Apen! mi olin e ilo ThinkPad. mi jan pi toki pona. mi musi kepeken ilo pa
 - nasin Finger (o kepeken{!html::} `finger @dreamstation.systems`)
 - nasin DICT
 - {html:[poki lipu FTP](@ftp)}{!html:poki lipu FTP}
+- musi netbj lon 1025/tcp ([lipu ona](@blackjackpost))
 - nasin QOTD
 - nasin Daytime
 - nasin Echo

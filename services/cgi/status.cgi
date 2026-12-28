@@ -142,6 +142,7 @@ my @SERVICES = (
 	[ 'finger',  'Finger',           79,   'line',  'finger.service',                 ''                                   ],
 	[ 'dict',    'Dictionary (DICT)',2628, 'banner','dictd.service',                  ''                                   ],
 	[ 'ftp',     'FTP archive',      21,   'banner','vsftpd.service',                 ''                                   ],
+	[ 'netbj',   'Network Blackjack',1025,'bj',    'netbj.service',                  '1986 netbj, needs the bj client'    ],
 	[ 'mail',    'Mail',             25,   'banner','postfix.service',                'SMTP, submission, IMAP'             ],
 	[ 'openget', 'OpenGET',          4151, 'http',  'openget.service',                'grandexchange.dreamstation.systems' ],
 	# The onion has no port of its own to probe: tor@onion only dials OUT. So the
@@ -194,6 +195,25 @@ sub probe_tcp {
 			my $buf = '';
 			sysread($sock, $buf, 32);
 			$ok = ($buf =~ /status-probe/) ? 1 : 0;
+		} elsif ($kind eq 'bj') {
+			# netbj: 4-byte big-endian length framing. Send a player name
+			# and expect the framed player-list line ("Ps0Empty") back.
+			my $name = 'status-probe';
+			print $sock pack('N', length($name) + 1) . $name . "\0";
+			my $hdr = '';
+			sysread($sock, $hdr, 4);
+			$ok = 0;
+			if (length $hdr == 4) {
+				my $len = unpack('N', $hdr);
+				if ($len >= 1 && $len <= 4096) {
+					my $body = '';
+					while (length($body) < $len) {
+						my $n = sysread($sock, $body, $len - length($body), length($body));
+						last unless $n;
+					}
+					$ok = ($body =~ /^P/) ? 1 : 0;
+				}
+			}
 		} elsif ($kind eq 'http') {
 			# The Host header is mandatory — see header comment (2).
 			print $sock "HEAD / HTTP/1.0\r\nHost: dreamstation.systems\r\n\r\n";

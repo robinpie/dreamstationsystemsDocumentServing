@@ -17,11 +17,14 @@ my name is robin! thinkpad enthusiast, tokiponist, computer infra hobbyist.
 * finger (try: finger @dreamstation.systems)
 * DICT
 * a FTP archive
+* network blackjack on 1025/tcp (the story)
 * QOTD
 * Daytime
 * Echo
 * Discard
 * Chargen
+
+=> /blog/blackjack1025.gmi   the story
 
 => /ntpuserinfo.gmi                how to use the dreamstation.systems NTP server
 => /ntpstats.gmi                   NTP server stats (auto-regenerating)
