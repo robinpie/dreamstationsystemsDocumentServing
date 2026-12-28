@@ -1,41 +1,41 @@
 # Runtime artifacts 
-buildTimeTools/assetsBuild/__pycache__/
+tools/assetsBuild/__pycache__/
 
-# /staticish/http/dreamstation.systems/ntpstats.txt: written directly into /srv/http by ntpstatsgen.timer
-/staticish/http/dreamstation.systems/ntpstats.txt
+# /public/http/dreamstation.systems/ntpstats.txt: written directly into /srv/http by ntpstatsgen.timer
+/public/http/dreamstation.systems/ntpstats.txt
 
 # Local documentation
 README.local.md
-/unbuiltContent/triptychContent/tok/README.md
+/content/triptych/pages/tok/README.md
 
 # Editor artifacts
 *.kate-swp
 
-# /staticish/{gopher,gemini}/dreamstation.systems/ge/: OpenGET's retro frontends. NOT authored here —
+# /public/{gopher,gemini}/dreamstation.systems/ge/: OpenGET's retro frontends. NOT authored here —
 # the openget daemon regenerates ~50 gophermaps/gemtext files under these after
 # every stats recomputation, and `make install-retro` owns the cgi-bin/ scripts.
 # Both dirs are openget:openget on disk. promoteSite.sh excludes them from its
 # rsync and its chown for the same reason. See openget.txt.
-/staticish/gopher/dreamstation.systems/ge/
-/staticish/gemini/dreamstation.systems/ge/
+/public/gopher/dreamstation.systems/ge/
+/public/gemini/dreamstation.systems/ge/
 
 # Written every 5 min by ntpstatsgen.timer, straight into the doc roots
-# (same deal as /staticish/http/dreamstation.systems/ntpstats.txt above). See ntpstatsgen.txt.
-/staticish/gopher/dreamstation.systems/ntpstats.txt
-/staticish/gemini/dreamstation.systems/ntpstats.gmi
+# (same deal as /public/http/dreamstation.systems/ntpstats.txt above). See ntpstatsgen.txt.
+/public/gopher/dreamstation.systems/ntpstats.txt
+/public/gemini/dreamstation.systems/ntpstats.gmi
 
 # lawa's live page: the fragment lawa.html SSI-includes, and the whole Gemini
-# and Gopher copies. Written every 5 min by lawaPage.timer (buildTimeTools/lawaPage/), straight
+# and Gopher copies. Written every 5 min by lawaPage.timer (services/lawa/), straight
 # into the doc roots; excluded from promoteSite.sh's rsyncs. See lawa.txt.
-/staticish/http/dreamstation.systems/personal/lawa-data.html
-/staticish/http/dreamstation.systems/personal/lawa-data.tok.html
+/public/http/dreamstation.systems/personal/lawa-data.html
+/public/http/dreamstation.systems/personal/lawa-data.tok.html
 # ...and the two-line box under the vitals box on both home pages.
-/staticish/http/dreamstation.systems/personal/lawa-box.html
-/staticish/http/dreamstation.systems/personal/lawa-box.tok.html
-/staticish/gopher/dreamstation.systems/lawa.txt
-/staticish/gemini/dreamstation.systems/lawa.gmi
-/staticish/gopher/dreamstation.systems/tok/lawa.txt
-/staticish/gemini/dreamstation.systems/tok/lawa.gmi
+/public/http/dreamstation.systems/personal/lawa-box.html
+/public/http/dreamstation.systems/personal/lawa-box.tok.html
+/public/gopher/dreamstation.systems/lawa.txt
+/public/gemini/dreamstation.systems/lawa.gmi
+/public/gopher/dreamstation.systems/tok/lawa.txt
+/public/gemini/dreamstation.systems/tok/lawa.gmi
 
 # TLS material never belongs in this repo — it is public on GitHub. molly-brown's
 # cert and key live in /etc/molly-brown/certs. Carried up from the capsule's own

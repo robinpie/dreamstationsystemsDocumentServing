@@ -24,7 +24,7 @@ A parenthetical dash should usually be thin‐space + em dash + thin‐space, un
 One example of an exception is em dashes as a placeholder:
 
     professional/index.html   empty skills-table cell:  <td>—</td>
-    cgi/status.cgi:1064       esc($c->{leap} // '—')
+    services/cgi/status.cgi:1064       esc($c->{leap} // '—')
     tlltdIslandDrafter        X: &mdash; &nbsp; Y: &mdash;
 
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -37,7 +37,7 @@ Code.
 
 Do not retypeset someone else's words, including machine‐generated text.
 
-Do not change staticish/http/dreamstation.systems/old/ and staticish/http/dreamstation.systems/oldsite/.
+Do not change public/http/dreamstation.systems/old/ and public/http/dreamstation.systems/oldsite/.
 
 ASCII art.
 

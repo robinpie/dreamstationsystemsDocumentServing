@@ -302,7 +302,7 @@ Same certificate, same content, same blast radius (deliberately NOT merged with 
   /etc/nginx/sites-available/fortunes.dreamstation.systems
                                                      — add-a-fortune form and
                                                        tarball download, one
-                                                       CGI (cgi/fortunes.cgi),
+                                                       CGI (services/cgi/fortunes.cgi),
                                                        behind HTTP basic auth.
                                                        :80 redirects only. Own
                                                        cert. Writes to
@@ -338,7 +338,7 @@ Same certificate, same content, same blast radius (deliberately NOT merged with 
                                                        /srv/hansendiscountelectronics.com,
                                                        rsynced there by promote
                                                        from the repo's
-                                                       staticish/http/hansendiscountelectronics.com/
+                                                       public/http/hansendiscountelectronics.com/
                                                        (no staging). WAS an
                                                        alias of the main site
                                                        until 2026-09-25; no
@@ -376,7 +376,7 @@ Same certificate, same content, same blast radius (deliberately NOT merged with 
                                                        /srv/chatgzipt, rsynced
                                                        there by promote from
                                                        the repo's
-                                                       staticish/http/chatgzipt.dreamstation.systems/
+                                                       public/http/chatgzipt.dreamstation.systems/
                                                        (no staging). ONE server
                                                        block on both :80 and
                                                        :443, like
@@ -469,46 +469,46 @@ Same certificate, same content, same blast radius (deliberately NOT merged with 
 
 All are symlinked into /etc/nginx/sites-enabled/. EDIT sites-available — `tee` into a sites-enabled path writes THROUGH the symlink and silently clobbers the real config.
 
-Content is SERVED from /srv/http/ but its SOURCE OF TRUTH is the monorepo at ~/configNotes/documentServing/staticish/http/dreamstation.systems/. Do not hand-edit /srv/http — edit staticish/http/dreamstation.systems/, commit (the hook stages it to /srv/httpstaging), and run ~/configNotes/documentServing/promoteSite.sh (rsync --delete to /srv/http, preserving certbot's .well-known/acme-challenge/ webroot dir and ntpstats.txt). Nothing goes live without that second step — see githooks.txt, and ~/configNotes/documentServing/README.md.
+Content is SERVED from /srv/http/ but its SOURCE OF TRUTH is the monorepo at ~/configNotes/documentServing/public/http/dreamstation.systems/. Do not hand-edit /srv/http — edit public/http/dreamstation.systems/, commit (the hook stages it to /srv/httpstaging), and run ~/configNotes/documentServing/promoteSite.sh (rsync --delete to /srv/http, preserving certbot's .well-known/acme-challenge/ webroot dir and ntpstats.txt). Nothing goes live without that second step — see githooks.txt, and ~/configNotes/documentServing/README.md.
 
-THE CONFIG ITSELF IS ALSO VERSIONED, and the same rule applies to it. Every hand-authored file above lives in ~/configNotes/documentServing/fhs/etc/nginx/ and is installed by promoteSite.sh:
+THE CONFIG ITSELF IS ALSO VERSIONED, and the same rule applies to it. Every hand-authored file above lives in ~/configNotes/documentServing/config/etc/nginx/ and is installed by promoteSite.sh:
 
-    fhs/etc/nginx/conf.d/charset.conf
-    fhs/etc/nginx/conf.d/compression.conf
-    fhs/etc/nginx/conf.d/csp.conf
-    fhs/etc/nginx/conf.d/logFormat.conf
-    fhs/etc/nginx/conf.d/mimeTypes.conf
-    fhs/etc/nginx/conf.d/onionLocation.conf
-    fhs/etc/nginx/conf.d/robotsTag.conf
-    fhs/etc/nginx/conf.d/serverNamesHash.conf
-    fhs/etc/nginx/sites-available/000-default-catchall
-    fhs/etc/nginx/sites-available/bare-ip
-    fhs/etc/nginx/sites-available/dreamstation.systems
-    fhs/etc/nginx/sites-available/fortunes.dreamstation.systems
-    fhs/etc/nginx/sites-available/grandexchange.dreamstation.systems
-    fhs/etc/nginx/sites-available/chatgzipt.dreamstation.systems
-    fhs/etc/nginx/sites-available/hansendiscountelectronics.com
-    fhs/etc/nginx/sites-available/modern-motherfucking-website.dreamstation.systems
-    fhs/etc/nginx/sites-available/modernmotherfuckingwebsite.dreamstation.systems
-    fhs/etc/nginx/sites-available/onion.dreamstation.systems
-    fhs/etc/nginx/sites-available/pool-ntp.tesla.com
-    fhs/etc/nginx/sites-available/pool.ntp.org
-    fhs/etc/nginx/sites-available/staging.dreamstation.systems
-    fhs/etc/nginx/snippets/commonHeaders.conf
-    fhs/etc/nginx/snippets/feeds.conf
-    fhs/etc/nginx/snippets/miscStuff.conf
-    fhs/etc/nginx/snippets/onionLocation.conf
-    fhs/etc/nginx/snippets/pgpKey.conf
-    fhs/etc/nginx/snippets/robotsTag.conf
-    fhs/etc/nginx/snippets/accessLog.conf
-    fhs/etc/nginx/snippets/statusCgi.conf
-    fhs/etc/nginx/snippets/teslaNotice.conf
-    fhs/etc/nginx/snippets/theme.conf
-    fhs/etc/nginx/snippets/wkd.conf
+    config/etc/nginx/conf.d/charset.conf
+    config/etc/nginx/conf.d/compression.conf
+    config/etc/nginx/conf.d/csp.conf
+    config/etc/nginx/conf.d/logFormat.conf
+    config/etc/nginx/conf.d/mimeTypes.conf
+    config/etc/nginx/conf.d/onionLocation.conf
+    config/etc/nginx/conf.d/robotsTag.conf
+    config/etc/nginx/conf.d/serverNamesHash.conf
+    config/etc/nginx/sites-available/000-default-catchall
+    config/etc/nginx/sites-available/bare-ip
+    config/etc/nginx/sites-available/dreamstation.systems
+    config/etc/nginx/sites-available/fortunes.dreamstation.systems
+    config/etc/nginx/sites-available/grandexchange.dreamstation.systems
+    config/etc/nginx/sites-available/chatgzipt.dreamstation.systems
+    config/etc/nginx/sites-available/hansendiscountelectronics.com
+    config/etc/nginx/sites-available/modern-motherfucking-website.dreamstation.systems
+    config/etc/nginx/sites-available/modernmotherfuckingwebsite.dreamstation.systems
+    config/etc/nginx/sites-available/onion.dreamstation.systems
+    config/etc/nginx/sites-available/pool-ntp.tesla.com
+    config/etc/nginx/sites-available/pool.ntp.org
+    config/etc/nginx/sites-available/staging.dreamstation.systems
+    config/etc/nginx/snippets/commonHeaders.conf
+    config/etc/nginx/snippets/feeds.conf
+    config/etc/nginx/snippets/miscStuff.conf
+    config/etc/nginx/snippets/onionLocation.conf
+    config/etc/nginx/snippets/pgpKey.conf
+    config/etc/nginx/snippets/robotsTag.conf
+    config/etc/nginx/snippets/accessLog.conf
+    config/etc/nginx/snippets/statusCgi.conf
+    config/etc/nginx/snippets/teslaNotice.conf
+    config/etc/nginx/snippets/theme.conf
+    config/etc/nginx/snippets/wkd.conf
 
 DO NOT HAND-EDIT /etc/nginx for any of these. The next PROMOTE reinstalls them and your edit is gone with no warning. Edit the repo copy and commit.
 
-Not in the repo, and deliberately: sites-available/default and snippets/{fastcgi-php,snakeoil}.conf are Debian's, unmodified; the sites-enabled symlinks are made once by hand; and the certificates are certbot's. That is why promoteSite.sh installs a NAMED LIST of files one at a time instead of rsyncing the tree — an rsync --delete into /etc/nginx would eat all of the above. Adding a file to fhs/etc/nginx/ therefore does nothing until it is added to NGINX_SITES or NGINX_SNIPPETS at the top of promoteSite.sh, AND symlinked into sites-enabled if it is a vhost.
+Not in the repo, and deliberately: sites-available/default and snippets/{fastcgi-php,snakeoil}.conf are Debian's, unmodified; the sites-enabled symlinks are made once by hand; and the certificates are certbot's. That is why promoteSite.sh installs a NAMED LIST of files one at a time instead of rsyncing the tree — an rsync --delete into /etc/nginx would eat all of the above. Adding a file to config/etc/nginx/ therefore does nothing until it is added to NGINX_SITES or NGINX_SNIPPETS at the top of promoteSite.sh, AND symlinked into sites-enabled if it is a vhost.
 
 nginx config cannot be syntax-checked before it is installed — the vhosts `include snippets/...` relative to nginx's own prefix, so a copy in the repo does not resolve. promoteSite.sh therefore installs, runs `nginx -t`, and rolls the files back from a backup if the test fails. The running server is never at risk: the reload happens only after `nginx -t` passes, and until then nginx keeps serving the last good config out of memory.
 
@@ -532,7 +532,7 @@ Both methods are served, because GnuPG tries ADVANCED first and only falls back 
 Recompute with: gpg-wks-client --print-wkd-hash robin@dreamstation.systems
 
 Three things are easy to get wrong here:
-  - The key file must be BINARY OpenPGP, not ASCII-armored. Generate it with `gpg --dearmor < staticish/http/dreamstation.systems/pgp.asc`. An armored file is served happily by nginx and rejected silently by gpg.
+  - The key file must be BINARY OpenPGP, not ASCII-armored. Generate it with `gpg --dearmor < public/http/dreamstation.systems/pgp.asc`. An armored file is served happily by nginx and rejected silently by gpg.
   - The empty `policy` file next to each hu/ dir is REQUIRED. Without it the method is not considered supported.
   - Content-Type must be application/octet-stream. The hu/ files are extensionless, so they inherit nginx.conf's default_type and this is already correct — do NOT add a types{} entry for them.
 
@@ -599,7 +599,7 @@ create a new place to forget). The snippet is INCLUDED FROM every server block (
 
 Two traps, both already handled:
   - add_header is inherited into a nested block ONLY IF that block sets no add_header of its own. wkd.conf's location sets the CORS header, so it would have silently dropped the clacks header; it includes commonHeaders.conf again for that reason. theme.conf's location is the second such place (it sets Set-Cookie and Vary) and does the same. Any FUTURE location that adds a header must too.
-  - openget sets this header itself (openget/internal/web/server.go), so grandexchange's :443 block has a `proxy_hide_header X-Clacks-Overhead;` to avoid sending it twice. nginx is the single authority for every host, which also means a 502 from a stopped openget daemon still carries the header.
+  - openget sets this header itself (services/openget/internal/web/server.go), so grandexchange's :443 block has a `proxy_hide_header X-Clacks-Overhead;` to avoid sending it twice. nginx is the single authority for every host, which also means a 502 from a stopped openget daemon still carries the header.
 
 `always` is set so it survives error responses too. Not served over Gopher, Gemini, Spartan or finger — none of them have response headers to put it in.
 
@@ -635,7 +635,7 @@ DELIBERATELY NOT SENT (decided 2026-09-29, Observatory walkthrough):
     floating unpkg URLs (@18, unversioned Babel) would break at the next
     upstream release unless the versions were pinned first.
 
-security.txt (RFC 9116) lives at staticish/http/dreamstation.systems/.well-known/security.txt and its Expires: field must be refreshed before 2027-08-26 or the file is formally invalid.
+security.txt (RFC 9116) lives at public/http/dreamstation.systems/.well-known/security.txt and its Expires: field must be refreshed before 2027-08-26 or the file is formally invalid.
 
 /.env (the scanner greeting)
 
@@ -650,7 +650,7 @@ Check: for h in dreamstation.systems staging.dreamstation.systems fortunes.dream
 
 MISCSTUFF (directory listings)
 
-/miscStuff/ and everything under it gets nginx's autoindex — the only place on the site that lists directories. snippets/miscStuff.conf, a `location ^~ /miscStuff/ { autoindex on; }` included from the apex :80 and :443 blocks, the onion vhost and staging. ^~ so no regex location can take a path inside it; no add_header, so commonHeaders.conf is still inherited. Files with an extension mime.types doesn't know (.c, .h, .shar, .6, extensionless CHANGES...) are served as text/plain; charset=utf-8 so they display instead of downloading; known types keep their own. Content is staticish/http/dreamstation.systems/miscStuff/ in the repo, deployed like any other page. Added 2026-10-16.
+/miscStuff/ and everything under it gets nginx's autoindex — the only place on the site that lists directories. snippets/miscStuff.conf, a `location ^~ /miscStuff/ { autoindex on; }` included from the apex :80 and :443 blocks, the onion vhost and staging. ^~ so no regex location can take a path inside it; no add_header, so commonHeaders.conf is still inherited. Files with an extension mime.types doesn't know (.c, .h, .shar, .6, extensionless CHANGES...) are served as text/plain; charset=utf-8 so they display instead of downloading; known types keep their own. Content is public/http/dreamstation.systems/miscStuff/ in the repo, deployed like any other page. Added 2026-10-16.
 
 ALIAS VHOSTS AND X-Robots-Tag
 -----------------------------
@@ -756,7 +756,7 @@ THE PROTOCOL SWITCHER (HTTP / HTTPS / .onion)
 
   ?theme= is carried across on purpose. Cookies do not follow to the onion origin, so without it a visitor on motif would land on ubuntu804. It comes from a hidden field rather than from the cookie, so it also works for a cookieless visitor who arrived on a ?theme= URL.
 
-  The location lives under /personal/ and its regex repeats theme.conf's page list, as does the language switcher's. All three copies are GENERATED: triptych.pl rewrites the text inside each `/personal/(…)` group from unbuiltContent/triptychContent/ on every run, and preCommit.sh stages it, so a new .tri is themed and gets working switchers with nothing else to edit. `./buildTimeTools/triptych/triptych.pl --check` reports a list that has drifted.
+  The location lives under /personal/ and its regex repeats theme.conf's page list, as does the language switcher's. All three copies are GENERATED: triptych.pl rewrites the text inside each `/personal/(…)` group from content/triptych/pages/ on every run, and preCommit.sh stages it, so a new .tri is themed and gets working switchers with nothing else to edit. `./tools/triptych/triptych.pl --check` reports a list that has drifted.
 
   Choosing HTTP from an HTTPS page will appear to do nothing in a current Firefox or Chrome: they upgrade the navigation themselves and only fall back if :443 fails. `curl -sI 'localhost/personal/proto/personal/index.html?to=http'` shows the server doing the right thing. Same story as the plain links on /professional/.
 

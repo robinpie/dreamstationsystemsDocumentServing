@@ -3,19 +3,19 @@
 `triptych.pl` renders one source file per page to all three protocols at once:
 
 ```
-unbuiltContent/triptychContent/post/gzipt.tri  ->  staticish/http/dreamstation.systems/personal/gzipt.html   HTML, SSI, themes, JSON-LD
-                            staticish/gemini/dreamstation.systems/blog/gzipt.gmi            gemtext (Spartan reads it too)
-                            staticish/gopher/dreamstation.systems/blog/gzipt.txt            text/plain
+content/triptych/pages/post/gzipt.tri  ->  public/http/dreamstation.systems/personal/gzipt.html   HTML, SSI, themes, JSON-LD
+                            public/gemini/dreamstation.systems/blog/gzipt.gmi            gemtext (Spartan reads it too)
+                            public/gopher/dreamstation.systems/blog/gzipt.txt            text/plain
 ```
 
-It owns the main site as `staticish/http/dreamstation.systems/personal/CLAUDE.md` defines it — index, blog index, the blog posts, ntpuserinfo — plus the gopher/gemini `services` page. Everything else under `staticish/http/dreamstation.systems/` is hand‐written HTML.
+It owns the main site as `public/http/dreamstation.systems/personal/CLAUDE.md` defines it — index, blog index, the blog posts, ntpuserinfo — plus the gopher/gemini `services` page. Everything else under `public/http/dreamstation.systems/` is hand‐written HTML.
 
 ```
-./buildTimeTools/triptych/triptych.pl                     render everything
-./buildTimeTools/triptych/triptych.pl gzipt index         restrict to those page ids
-./buildTimeTools/triptych/triptych.pl --check             render and diff against the tree; non-zero on any difference
-./buildTimeTools/triptych/triptych.pl --list              what is written, from what
-./buildTimeTools/triptych/triptych.pl --source-of <file>  the .tri an output came from; non-zero if it is not generated
+./tools/triptych/triptych.pl                     render everything
+./tools/triptych/triptych.pl gzipt index         restrict to those page ids
+./tools/triptych/triptych.pl --check             render and diff against the tree; non-zero on any difference
+./tools/triptych/triptych.pl --list              what is written, from what
+./tools/triptych/triptych.pl --source-of <file>  the .tri an output came from; non-zero if it is not generated
 ```
 
 **Do not hand‐edit a generated file.** The next commit regenerates it. Edit the `.tri`; `--source-of` tells you which files those are.
@@ -27,16 +27,16 @@ It owns the main site as `staticish/http/dreamstation.systems/personal/CLAUDE.md
 ## 1. Layout
 
 ```
-unbuiltContent/triptychContent/*.tri             page sources
-unbuiltContent/triptychContent/post/*.tri        one per blog post
-unbuiltContent/triptychTemplates/<target>/*.tpl  page chrome: <head>, SSI, nav, footers, gophermap headers
+content/triptych/pages/*.tri             page sources
+content/triptych/pages/post/*.tri        one per blog post
+content/triptych/templates/<target>/*.tpl  page chrome: <head>, SSI, nav, footers, gophermap headers
 triptych.conf             per-protocol conventions + the site-wide link table
 triptych.pl               the renderer
 ```
 
 Outputs are committed, because `promoteSite.sh` is a plain rsync with no build step on the server: anything served has to exist in a commit.
 
-A page’s `kind` picks its templates — `unbuiltContent/triptychTemplates/<target>/<kind>.tpl`, falling back to `page.tpl`:
+A page’s `kind` picks its templates — `content/triptych/templates/<target>/<kind>.tpl`, falling back to `page.tpl`:
 
 | kind | what it is | notes |
 |---|---|---|
@@ -45,7 +45,7 @@ A page’s `kind` picks its templates — `unbuiltContent/triptychTemplates/
 | `bloglist` | the blog index | `@postlist` expands to the posts |
 | `index` | the site root | gophermap on gopher |
 
-Adding a post is one file: drop it in `unbuiltContent/triptychContent/post/`, and all three blog indexes, the feeds, the sitemap and the JSON-LD follow — and so does nginx’s themed‐page list (§8).
+Adding a post is one file: drop it in `content/triptych/pages/post/`, and all three blog indexes, the feeds, the sitemap and the JSON-LD follow — and so does nginx’s themed‐page list (§8).
 
 ## 2. Front matter
 
@@ -74,7 +74,7 @@ pangram: https://www.pangram.com/history/…
 | `targets` | which protocols render this page (default: all three) |
 | `pangram` | the Pangram badge URL in a post’s `<h1>` (a `page` with this key gets the same badge row) |
 
-Any key may be scoped with a target prefix, and templates ask for it by its bare name — `html.style` reaches `unbuiltContent/triptychTemplates/html/*.tpl` as `{{style}}` and reaches no other target at all. Scoped keys the renderer itself acts on:
+Any key may be scoped with a target prefix, and templates ask for it by its bare name — `html.style` reaches `content/triptych/templates/html/*.tpl` as `{{style}}` and reaches no other target at all. Scoped keys the renderer itself acts on:
 
 | key | effect |
 |---|---|
@@ -222,7 +222,7 @@ Five mechanisms, smallest first.
 
 ## 7. Templates
 
-`unbuiltContent/triptychTemplates/<target>/<kind>.tpl` holds everything that is page chrome, verbatim — `<head>`, SSI conditionals, nav, theme switcher, badge markers, gemtext footers, gophermap headers, and every explanatory comment. A `.tri` contains content and metadata, never chrome.
+`content/triptych/templates/<target>/<kind>.tpl` holds everything that is page chrome, verbatim — `<head>`, SSI conditionals, nav, theme switcher, badge markers, gemtext footers, gophermap headers, and every explanatory comment. A `.tri` contains content and metadata, never chrome.
 
 - `{{key}}` substitutes; `{{?key}}…{{/key}}` keeps its contents only when the key is non‐empty; `{{indent:key}}` re‐indents a multi‐line value to the column the placeholder sits at.
 - Available: every front‐matter key, every `<t>.`‐scoped key by its bare name, plus `url`, `body`, `head_extra`, `title_esc`, `title_h1`, `title_class`, `edited`, `year`, and on HTML `badges` and `blogld`.
@@ -237,33 +237,33 @@ Two regions of the HTML belong to *other* generators and are carried through fro
 `preCommit.sh` runs triptych **first**:
 
 ```
-./buildTimeTools/triptych/triptych.pl         render unbuiltContent/triptychContent/ -> the three trees
-./gitHooks/datestampHook.pl                   dateModified  (writes back into the .tri)
-./gitHooks/ntpStatHook.pl                     NTP figures on /professional
-buildTimeTools/assetsBuild/makeFeed.py        Atom + RSS
-buildTimeTools/assetsBuild/makeMeta.py        sitemap + blog JSON-LD, and its cross-checks
-buildTimeTools/assetsBuild/makeFontSubset.py  DejaVu subsets
-buildTimeTools/assetsBuild/badgeBuild.pl      the 88x31 wall
+./tools/triptych/triptych.pl         render content/triptych/pages/ -> the three trees
+./tools/hooks/datestampHook.pl                   dateModified  (writes back into the .tri)
+./tools/hooks/ntpStatHook.pl                     NTP figures on /professional
+tools/assetsBuild/makeFeed.py        Atom + RSS
+tools/assetsBuild/makeMeta.py        sitemap + blog JSON-LD, and its cross-checks
+tools/assetsBuild/makeFontSubset.py  DejaVu subsets
+tools/assetsBuild/badgeBuild.pl      the 88x31 wall
 ```
 
 The order is load‐bearing: triptych renders, the later steps fill the regions they own, and everything is staged together. It carries the feeds’ unstaged guard — a half‐finished `.tri` means no re‐render and a warning, rather than a page in the commit that no committed source describes.
 
 `datestampHook.pl` asks `--source-of` before stamping. For a generated page it rewrites `updated:` in the front matter and re‐renders, instead of writing a date the next render would discard; a page with no `updated:` field is left alone with a message.
 
-**The themed‐page list.** `fhs/etc/nginx/snippets/theme.conf` names the themed `/personal/` pages three times, as a regex alternation — the SSI location, the protocol switcher, the language switcher. triptych rewrites the text inside each `/personal/(…)` group on every run: every source‐language page with an `html` target, sorted, drafts included (staging previews them themed). It is computed from all of `unbuiltContent/triptychContent/`, so a restricted run cannot shrink it; it must find exactly three lists or it dies; `--check` diffs it and `--list` shows it. The rest of that file is hand‐written. `preCommit.sh` stages it — unless it already had unstaged edits, in which case the list is written but left unstaged, like the badge wall.
+**The themed‐page list.** `config/etc/nginx/snippets/theme.conf` names the themed `/personal/` pages three times, as a regex alternation — the SSI location, the protocol switcher, the language switcher. triptych rewrites the text inside each `/personal/(…)` group on every run: every source‐language page with an `html` target, sorted, drafts included (staging previews them themed). It is computed from all of `content/triptych/pages/`, so a restricted run cannot shrink it; it must find exactly three lists or it dies; `--check` diffs it and `--list` shows it. The rest of that file is hand‐written. `preCommit.sh` stages it — unless it already had unstaged edits, in which case the list is written but left unstaged, like the badge wall.
 
 `makeMeta.py`’s “the dateline contradicts the JSON-LD” abort is structurally unreachable for these pages: both come from one `date:`.
 
 ## 9. Translations
 
-A translation is a second `.tri` with the same `id`, under `unbuiltContent/triptychContent/<lang>/`:
+A translation is a second `.tri` with the same `id`, under `content/triptych/pages/<lang>/`:
 
 ```
-unbuiltContent/triptychContent/post/gzipt.tri      ->  staticish/http/dreamstation.systems/personal/gzipt.html       staticish/gemini/dreamstation.systems/blog/gzipt.gmi      staticish/gopher/dreamstation.systems/blog/gzipt.txt
-unbuiltContent/triptychContent/tok/post/gzipt.tri  ->  staticish/http/dreamstation.systems/personal/gzipt.tok.html   staticish/gemini/dreamstation.systems/tok/blog/gzipt.gmi  staticish/gopher/dreamstation.systems/tok/blog/gzipt.txt
+content/triptych/pages/post/gzipt.tri      ->  public/http/dreamstation.systems/personal/gzipt.html       public/gemini/dreamstation.systems/blog/gzipt.gmi      public/gopher/dreamstation.systems/blog/gzipt.txt
+content/triptych/pages/tok/post/gzipt.tri  ->  public/http/dreamstation.systems/personal/gzipt.tok.html   public/gemini/dreamstation.systems/tok/blog/gzipt.gmi  public/gopher/dreamstation.systems/tok/blog/gzipt.txt
 ```
 
-Languages are the rows of `[langs]` in `triptych.conf`; the id is the BCP 47 tag (`tok`, toki pona’s ISO 639‐3 code) and is what lands in `<html lang>`, `hreflang` and the paths. Adding a language is a row there, a directory here, and one more alternative in the `(?:\.tok)?` suffix of the three regexes in `fhs/etc/nginx/snippets/theme.conf` (the page lists in front of it are generated, §8; the suffix is not).
+Languages are the rows of `[langs]` in `triptych.conf`; the id is the BCP 47 tag (`tok`, toki pona’s ISO 639‐3 code) and is what lands in `<html lang>`, `hreflang` and the paths. Adding a language is a row there, a directory here, and one more alternative in the `(?:\.tok)?` suffix of the three regexes in `config/etc/nginx/snippets/theme.conf` (the page lists in front of it are generated, §8; the suffix is not).
 
 **Distinct URLs, not negotiation.** A language is content, not presentation, so it is not a cookie the way the theme is: each version has its own address, can be linked, cached and indexed, and works identically over the onion service. Nothing reads `Accept-Language`.
 
@@ -285,7 +285,7 @@ A promote does carry the draft *file* to the live docroot, where it is reachable
 
 **Chrome strings** are `[strings]` in `triptych.conf`, overridden key by key in `[strings.<lang>]`; templates ask for `{{s_<key>}}`. A missing translation falls back to English rather than shipping empty. Template variables: `lang`, `og_locale`, `canonical`, `robots`, `alternates`, `langswitch`, `nav_home`, `nav_blog` (and `_p`, padded for gemtext’s aligned columns), and `original` — set on a source page and empty on a translation, which is how `index.tpl` keeps its hand‐written JSON-LD off the translations.
 
-**The language itself** has its own guide: `unbuiltContent/triptychContent/tok/README.md` fixes the vocabulary (nimi ku suli + `linluwi`), the names rule and a shared glossary, and `buildTimeTools/assetsBuild/nimiCheck.pl <file>` checks a `.tri` or a hand‐written `.html` against that vocabulary — a spell‐checker for stray English and nimi sin, not a judge of the toki pona. It is not part of the commit chain.
+**The language itself** has its own guide: `content/triptych/pages/tok/README.md` fixes the vocabulary (nimi ku suli + `linluwi`), the names rule and a shared glossary, and `tools/assetsBuild/nimiCheck.pl <file>` checks a `.tri` or a hand‐written `.html` against that vocabulary — a spell‐checker for stray English and nimi sin, not a judge of the toki pona. It is not part of the commit chain.
 
 **Not done yet**, deliberately — none of it blocks translating:
 
@@ -293,7 +293,7 @@ A promote does carry the draft *file* to the live docroot, where it is reachable
 - The feeds are English‐only. (The sitemap is not: `makeMeta.py` lists the published translation of every page it already lists, skipping drafts by their `noindex`.)
 - `chrome/*.html` (the ubuntu804 desktop’s menus) is English. (The generated body of `lawa.tok.html` is not: `lawaPage.pl` renders a toki pona fragment, `lawa-data.tok.html`, from the translations in its own `__DATA__` — see `~/configNotes/lawa.txt`.)
 - `ntpuserinfo`’s hand‐written JSON-LD head block is left off its translation, for the same `@id` reason.
-- Label text in the site‐wide `[links]` table is English; `unbuiltContent/triptychContent/tok/index.tri` restates the three rows it needs. A `[links.<lang>]` section would be the tidy version.
+- Label text in the site‐wide `[links]` table is English; `content/triptych/pages/tok/index.tri` restates the three rows it needs. A `[links.<lang>]` section would be the tidy version.
 - `/professional/` is hand‐written, so its translation is too: `index.tok.html` beside `index.html`, same suffix convention, the same `$drafts` gate written by hand, and a two‐link language `<nav>` under the protocol one. The stub’s leading comment says how to fill it in.
 
 ## 10. Notes for later

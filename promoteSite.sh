@@ -3,15 +3,15 @@
 # Run BY HAND. No git hook calls this.
 #
 #   /srv/httpstaging -> /srv/http           nginx docroot (content, no executables)
-#   cgi/             -> /srv/cgi            CGI scripts run by fcgiwrap
-#   staticish/gopher/dreamstation.systems/          -> /srv/gopher         gophernicus doc root
-#   staticish/gemini/dreamstation.systems/          -> /srv/gemini         molly-brown doc root (Spartan too)
-#   staticish/http/modernmotherfuckingwebsite.dreamstation.systems/ -> /srv/modernmotherfuckingwebsite  its own vhost
-#   staticish/http/hansendiscountelectronics.com/ -> /srv/hansendiscountelectronics.com  its own vhost
-#   staticish/http/chatgzipt.dreamstation.systems/ -> /srv/chatgzipt  its own vhost
-#   statusSample/    -> /usr/local/bin + units  the status page's other half
-#   statusSample/remote/ -> each PULL_HOSTS box, over SSH  the remote hosts' sampler
-#   fhs/etc/nginx/           -> /etc/nginx          vhosts and snippets
+#   services/cgi/             -> /srv/cgi            CGI scripts run by fcgiwrap
+#   public/gopher/dreamstation.systems/          -> /srv/gopher         gophernicus doc root
+#   public/gemini/dreamstation.systems/          -> /srv/gemini         molly-brown doc root (Spartan too)
+#   public/http/modernmotherfuckingwebsite.dreamstation.systems/ -> /srv/modernmotherfuckingwebsite  its own vhost
+#   public/http/hansendiscountelectronics.com/ -> /srv/hansendiscountelectronics.com  its own vhost
+#   public/http/chatgzipt.dreamstation.systems/ -> /srv/chatgzipt  its own vhost
+#   services/status/    -> /usr/local/bin + units  the status page's other half
+#   services/status/remote/ -> each PULL_HOSTS box, over SSH  the remote hosts' sampler
+#   config/etc/nginx/           -> /etc/nginx          vhosts and snippets
 #
 # Web content comes from the staging tree so the live docroot matches what was
 # previewed; everything else comes from the repo since it has no staging copy.
@@ -20,7 +20,7 @@
 #
 #   ./promoteSite.sh [--force]
 #
-# --force re-ships statusSample/remote/ to every remote host even when its hash
+# --force re-ships services/status/remote/ to every remote host even when its hash
 # matches the last successful ship (see "remote stamp" below). Everything else here already
 # compares against the live copy and is unaffected.
 set -eu
@@ -102,7 +102,7 @@ NGINX_SNIPPETS=(
 	wkd.conf
 )
 
-# fhs/etc/ mirrors real /etc paths, installed by name like the nginx lists: these
+# config/etc/ mirrors real /etc paths, installed by name like the nginx lists: these
 # dirs hold files this repo does not own, so a new file does nothing until
 # listed. jail.local is DELIBERATELY absent — it carries ignoreip lines with a
 # home IP and an institutional range, and this repo is public. See githooks.txt
@@ -124,13 +124,13 @@ if [ ! -d "$STAGING" ] || [ -z "$(ls -A "$STAGING" 2>/dev/null)" ]; then
 	exit 1
 fi
 
-# Uncommitted edits to staticish/http/dreamstation.systems/ are not staged (the hook fires on commit),
+# Uncommitted edits to public/http/dreamstation.systems/ are not staged (the hook fires on commit),
 # so what you previewed is the last commit, not your working tree. Asked of
 # git rather than diffing the trees, since stageSite.sh's chown/chmod makes
 # any tree-diff approach fight false positives. See githooks.txt.
-dirty="$(git -C "$ROOT" status --porcelain -- staticish/http/dreamstation.systems 2>/dev/null || true)"
+dirty="$(git -C "$ROOT" status --porcelain -- public/http/dreamstation.systems 2>/dev/null || true)"
 if [ -n "$dirty" ]; then
-	echo "NOTE: staticish/http/dreamstation.systems/ has uncommitted changes. Staging is the last COMMIT," >&2
+	echo "NOTE: public/http/dreamstation.systems/ has uncommitted changes. Staging is the last COMMIT," >&2
 	echo "      so the following are NOT in it and will not go live:" >&2
 	printf '%s\n' "$dirty" | sed 's/^/      /' >&2
 	echo "      Commit (which re-stages), or run ./stageSite.sh by hand." >&2
@@ -153,8 +153,8 @@ fi
 #
 # Repeated from stageSite.sh: a promote can happen at any distance from the
 # commit that staged it, so this has to hold at the moment things go live.
-if compgen -G "$ROOT/cgi/*.cgi" >/dev/null; then
-	for f in "$ROOT"/cgi/*.cgi; do
+if compgen -G "$ROOT/services/cgi/*.cgi" >/dev/null; then
+	for f in "$ROOT"/services/cgi/*.cgi; do
 		if ! perl -c "$f" >/dev/null 2>&1; then
 			echo "ABORT: $(basename "$f") fails syntax check — nothing promoted." >&2
 			perl -c "$f" || true # show the user why
@@ -163,8 +163,8 @@ if compgen -G "$ROOT/cgi/*.cgi" >/dev/null; then
 	done
 fi
 
-# Every script under statusSample/, including the half that runs on the remote hosts.
-for f in "$ROOT"/statusSample/*.sh "$ROOT"/statusSample/remote/*.sh; do
+# Every script under services/status/, including the half that runs on the remote hosts.
+for f in "$ROOT"/services/status/*.sh "$ROOT"/services/status/remote/*.sh; do
 	[ -f "$f" ] || continue
 	if ! bash -n "$f" 2>/dev/null; then
 		echo "ABORT: ${f#"$ROOT"/} fails syntax check — nothing promoted." >&2
@@ -173,8 +173,8 @@ for f in "$ROOT"/statusSample/*.sh "$ROOT"/statusSample/remote/*.sh; do
 	fi
 done
 
-# buildTimeTools/lawaPage/: the two Perl scripts behind /personal/lawa.html's live numbers.
-for f in "$ROOT"/buildTimeTools/lawaPage/*.pl; do
+# services/lawa/: the two Perl scripts behind /personal/lawa.html's live numbers.
+for f in "$ROOT"/services/lawa/*.pl; do
 	[ -f "$f" ] || continue
 	if ! perl -c "$f" >/dev/null 2>&1; then
 		echo "ABORT: ${f#"$ROOT"/} fails syntax check — nothing promoted." >&2
@@ -183,28 +183,28 @@ for f in "$ROOT"/buildTimeTools/lawaPage/*.pl; do
 	fi
 done
 
-# fhs/etc/ gates. Unlike nginx there is no one `-t` for these, so each file gets
+# config/etc/ gates. Unlike nginx there is no one `-t` for these, so each file gets
 # the best offline check its own tool offers, BEFORE anything is installed.
 # molly-brown is the one that really needs it: it has no config-test flag and
 # no second instance, so a bad config is a genuine outage rather than a
 # refused reload. See nginx.txt for why the nginx block cannot work this way.
-if [ -d "$ROOT/fhs/etc" ]; then
+if [ -d "$ROOT/config/etc" ]; then
 	# /etc/default/gophernicus is a systemd EnvironmentFile: KEY=VALUE only.
-	f="$ROOT/fhs/etc/default/gophernicus"
+	f="$ROOT/config/etc/default/gophernicus"
 	if [ -f "$f" ] && grep -vE '^\s*(#|$)' "$f" | grep -qvE '^[A-Za-z_][A-Za-z0-9_]*='; then
-		echo "ABORT: fhs/etc/default/gophernicus has a line that is not KEY=VALUE." >&2
+		echo "ABORT: config/etc/default/gophernicus has a line that is not KEY=VALUE." >&2
 		grep -vE '^\s*(#|$)' "$f" | grep -vE '^[A-Za-z_][A-Za-z0-9_]*=' | sed 's/^/      /' >&2
 		exit 1
 	fi
 
 	# logrotate reads a config only if root owns it, so validate a root-owned
 	# copy rather than the repo file. --debug parses and changes nothing.
-	f="$ROOT/fhs/etc/logrotate.d/gophernicus"
+	f="$ROOT/config/etc/logrotate.d/gophernicus"
 	if [ -f "$f" ]; then
 		lr_tmp="$(mktemp -d)"
 		sudo install -m644 -o root -g root "$f" "$lr_tmp/lr"
 		if sudo logrotate --debug "$lr_tmp/lr" 2>&1 | grep -qi '^error'; then
-			echo "ABORT: fhs/etc/logrotate.d/gophernicus fails logrotate parsing." >&2
+			echo "ABORT: config/etc/logrotate.d/gophernicus fails logrotate parsing." >&2
 			sudo logrotate --debug "$lr_tmp/lr" 2>&1 | grep -i '^error' | sed 's/^/      /' >&2
 			sudo rm -rf "$lr_tmp"
 			exit 1
@@ -218,7 +218,7 @@ if [ -d "$ROOT/fhs/etc" ]; then
 	# opened). Requiring that exact message — not just a zero exit — is what
 	# catches the ErrorLog="-" footgun, where errors go to a file named "-" and
 	# a broken config fails silently. See gemini.txt CONFIG.
-	f="$ROOT/fhs/etc/molly-brown/dreamstation.conf"
+	f="$ROOT/config/etc/molly-brown/dreamstation.conf"
 	if [ -f "$f" ] && command -v molly-brown >/dev/null 2>&1; then
 		# Run it from a throwaway cwd, never the repo. An ErrorLog of "-" makes
 		# molly create a file literally named "-" in the working directory, and
@@ -232,7 +232,7 @@ if [ -d "$ROOT/fhs/etc" ]; then
 		sudo rm -rf "$mb_tmp"
 		if systemctl is-active --quiet molly-brown@dreamstation; then
 			if ! printf '%s' "$mb_out" | grep -q 'address already in use'; then
-				echo "ABORT: fhs/etc/molly-brown/dreamstation.conf did not validate." >&2
+				echo "ABORT: config/etc/molly-brown/dreamstation.conf did not validate." >&2
 				echo "       Expected it to reach a bind conflict on the live port;" >&2
 				echo "       got this instead:" >&2
 				printf '%s\n' "${mb_out:-(no output — check for ErrorLog = \"-\")}" | sed 's/^/      /' >&2
@@ -243,7 +243,7 @@ if [ -d "$ROOT/fhs/etc" ]; then
 			# valid config would just start serving. Fall back to the weaker
 			# check: it must at least not be a TOML parse error.
 			if printf '%s' "$mb_out" | grep -q 'toml:'; then
-				echo "ABORT: fhs/etc/molly-brown/dreamstation.conf fails to parse." >&2
+				echo "ABORT: config/etc/molly-brown/dreamstation.conf fails to parse." >&2
 				printf '%s\n' "$mb_out" | sed 's/^/      /' >&2
 				exit 1
 			fi
@@ -256,7 +256,7 @@ fi
 # -------------------------------------------------------------------- content
 #
 # /fortunes/ is not in the repo at all: it is live data written by
-# cgi/fortunes.cgi (fortunes.dreamstation.systems). It is carved out of the
+# services/cgi/fortunes.cgi (fortunes.dreamstation.systems). It is carved out of the
 # --delete AND out of the chown/chmod below, since that CGI runs as www-data
 # and needs write access there. Leading slash anchors it to the top level.
 # See ~/configNotes/fortunes.txt.
@@ -279,7 +279,7 @@ echo "Promoted $STAGING → /srv/http"
 # ------------------------------------------------------------------------ cgi
 if [ -d "$ROOT/cgi" ]; then
 	sudo mkdir -p /srv/cgi
-	sudo rsync -a --delete "$ROOT/cgi/" /srv/cgi/
+	sudo rsync -a --delete "$ROOT/services/cgi/" /srv/cgi/
 
 	# Same posture as the docroot, except the execute bit must survive:
 	# capital X keeps it only where it already exists, so scripts committed
@@ -287,7 +287,7 @@ if [ -d "$ROOT/cgi" ]; then
 	sudo chown -R root:root /srv/cgi/
 	sudo chmod -R u=rwX,go=rX /srv/cgi/
 
-	echo "Promoted cgi/ → /srv/cgi"
+	echo "Promoted services/cgi/ → /srv/cgi"
 fi
 
 # ------------------------------------------------------------- gopher, gemini
@@ -312,64 +312,64 @@ promote_retro() { # <repo subdir> <doc root> <generated file to protect>...
 	echo "Promoted $sub/ → $dest"
 }
 
-promote_retro staticish/gopher/dreamstation.systems /srv/gopher ntpstats.txt lawa.txt tok/lawa.txt
-promote_retro staticish/gemini/dreamstation.systems /srv/gemini ntpstats.gmi lawa.gmi tok/lawa.gmi
+promote_retro public/gopher/dreamstation.systems /srv/gopher ntpstats.txt lawa.txt tok/lawa.txt
+promote_retro public/gemini/dreamstation.systems /srv/gemini ntpstats.gmi lawa.gmi tok/lawa.gmi
 
 # ------------------------------------------------- modernmotherfuckingwebsite
 #
 # One static page and its OpenGraph image, served by its own vhost
-# (fhs/etc/nginx/sites-available/modernmotherfuckingwebsite.dreamstation.systems).
+# (config/etc/nginx/sites-available/modernmotherfuckingwebsite.dreamstation.systems).
 # Straight from the repo like the retro roots — it has no staging copy — but
 # root-owned like /srv/http, since nothing writes there at runtime.
-if [ -d "$ROOT/staticish/http/modernmotherfuckingwebsite.dreamstation.systems" ]; then
+if [ -d "$ROOT/public/http/modernmotherfuckingwebsite.dreamstation.systems" ]; then
 	sudo rsync -a --delete \
 		--chown=root:root --chmod=D755,F644 \
-		"$ROOT/staticish/http/modernmotherfuckingwebsite.dreamstation.systems/" /srv/modernmotherfuckingwebsite/
-	echo "Promoted staticish/http/modernmotherfuckingwebsite.dreamstation.systems/ → /srv/modernmotherfuckingwebsite"
+		"$ROOT/public/http/modernmotherfuckingwebsite.dreamstation.systems/" /srv/modernmotherfuckingwebsite/
+	echo "Promoted public/http/modernmotherfuckingwebsite.dreamstation.systems/ → /srv/modernmotherfuckingwebsite"
 fi
 
 # ------------------------------------------------- hansendiscountelectronics.com
 #
 # A small static storefront, served by its own vhost
-# (fhs/etc/nginx/sites-available/hansendiscountelectronics.com). Same deal as
+# (config/etc/nginx/sites-available/hansendiscountelectronics.com). Same deal as
 # modernmotherfuckingwebsite above.
-if [ -d "$ROOT/staticish/http/hansendiscountelectronics.com" ]; then
+if [ -d "$ROOT/public/http/hansendiscountelectronics.com" ]; then
 	sudo rsync -a --delete \
 		--chown=root:root --chmod=D755,F644 \
-		"$ROOT/staticish/http/hansendiscountelectronics.com/" /srv/hansendiscountelectronics.com/
-	echo "Promoted staticish/http/hansendiscountelectronics.com/ → /srv/hansendiscountelectronics.com"
+		"$ROOT/public/http/hansendiscountelectronics.com/" /srv/hansendiscountelectronics.com/
+	echo "Promoted public/http/hansendiscountelectronics.com/ → /srv/hansendiscountelectronics.com"
 fi
 
 # ------------------------------------------------- chatgzipt.dreamstation.systems
 #
 # The static ChatGZIPT app (wasm + corpora + js), served by its own vhost
-# (fhs/etc/nginx/sites-available/chatgzipt.dreamstation.systems). Same deal as
+# (config/etc/nginx/sites-available/chatgzipt.dreamstation.systems). Same deal as
 # modernmotherfuckingwebsite above.
-if [ -d "$ROOT/staticish/http/chatgzipt.dreamstation.systems" ]; then
+if [ -d "$ROOT/public/http/chatgzipt.dreamstation.systems" ]; then
 	sudo rsync -a --delete \
 		--chown=root:root --chmod=D755,F644 \
-		"$ROOT/staticish/http/chatgzipt.dreamstation.systems/" /srv/chatgzipt/
-	echo "Promoted staticish/http/chatgzipt.dreamstation.systems/ → /srv/chatgzipt"
+		"$ROOT/public/http/chatgzipt.dreamstation.systems/" /srv/chatgzipt/
+	echo "Promoted public/http/chatgzipt.dreamstation.systems/ → /srv/chatgzipt"
 fi
 
 # --------------------------------------------------------------- statusSample
 #
 # The other half of the status page (see status.txt); deployed alongside the
 # CGI so the two never drift apart. Restarting the timer is safe and cheap.
-if [ -d "$ROOT/statusSample" ]; then
+if [ -d "$ROOT/services/status" ]; then
 	sample_changed=0
 	units_changed=0
 
-	if ! same "$ROOT/statusSample/statusSample.sh" /usr/local/bin/statusSample.sh; then
+	if ! same "$ROOT/services/status/statusSample.sh" /usr/local/bin/statusSample.sh; then
 		sudo install -m755 -o root -g root \
-			"$ROOT/statusSample/statusSample.sh" /usr/local/bin/statusSample.sh
+			"$ROOT/services/status/statusSample.sh" /usr/local/bin/statusSample.sh
 		sample_changed=1
 	fi
 
 	for u in statusSample.service statusSample.timer; do
-		if ! same "$ROOT/statusSample/$u" "/etc/systemd/system/$u"; then
+		if ! same "$ROOT/services/status/$u" "/etc/systemd/system/$u"; then
 			sudo install -m644 -o root -g root \
-				"$ROOT/statusSample/$u" "/etc/systemd/system/$u"
+				"$ROOT/services/status/$u" "/etc/systemd/system/$u"
 			units_changed=1
 		fi
 	done
@@ -379,7 +379,7 @@ if [ -d "$ROOT/statusSample" ]; then
 	fi
 	if [ "$sample_changed" = 1 ] || [ "$units_changed" = 1 ]; then
 		sudo systemctl restart statusSample.timer
-		echo "Promoted statusSample/ → /usr/local/bin + systemd (timer restarted)"
+		echo "Promoted services/status/ → /usr/local/bin + systemd (timer restarted)"
 	fi
 
 	# ---- the remote hosts (PULL_HOSTS). Two halves; see status.txt.
@@ -390,7 +390,7 @@ if [ -d "$ROOT/statusSample" ]; then
 	#
 	# stadium (an edge router) deliberately does NOT accept this box's robin
 	# key, so the ship below cannot reach it: after a change to
-	# statusSample/remote/ it warns, and the directory has to be installed
+	# services/status/remote/ it warns, and the directory has to be installed
 	# from thecomicshop instead (configNotes/stadium.txt). The pull itself
 	# only needs the statuspull key and works normally.
 	PULL_HOSTS="starport thecomicshop mindcrash stadium"
@@ -399,22 +399,22 @@ if [ -d "$ROOT/statusSample" ]; then
 	# a minute. The statuspull user, its key and its pinned known_hosts are
 	# one-time setup and deliberately NOT created here — see status.txt.
 	pull_changed=0
-	if ! same "$ROOT/statusSample/statusPull.sh" /usr/local/bin/statusPull.sh; then
+	if ! same "$ROOT/services/status/statusPull.sh" /usr/local/bin/statusPull.sh; then
 		sudo install -m755 -o root -g root \
-			"$ROOT/statusSample/statusPull.sh" /usr/local/bin/statusPull.sh
+			"$ROOT/services/status/statusPull.sh" /usr/local/bin/statusPull.sh
 		pull_changed=1
 	fi
-	if ! same "$ROOT/statusSample/statusPull.tmpfiles.conf" /etc/tmpfiles.d/statusPull.conf; then
+	if ! same "$ROOT/services/status/statusPull.tmpfiles.conf" /etc/tmpfiles.d/statusPull.conf; then
 		sudo install -m644 -o root -g root \
-			"$ROOT/statusSample/statusPull.tmpfiles.conf" /etc/tmpfiles.d/statusPull.conf
+			"$ROOT/services/status/statusPull.tmpfiles.conf" /etc/tmpfiles.d/statusPull.conf
 		sudo systemd-tmpfiles --create /etc/tmpfiles.d/statusPull.conf
 		pull_changed=1
 	fi
 	pull_units=0
 	for u in statusPull@.service statusPull@.timer; do
-		if ! same "$ROOT/statusSample/$u" "/etc/systemd/system/$u"; then
+		if ! same "$ROOT/services/status/$u" "/etc/systemd/system/$u"; then
 			sudo install -m644 -o root -g root \
-				"$ROOT/statusSample/$u" "/etc/systemd/system/$u"
+				"$ROOT/services/status/$u" "/etc/systemd/system/$u"
 			pull_units=1
 		fi
 	done
@@ -432,7 +432,7 @@ if [ -d "$ROOT/statusSample" ]; then
 			! systemctl is-enabled --quiet "statusPull@$h.timer"; then
 			sudo systemctl enable --quiet "statusPull@$h.timer"
 			sudo systemctl restart "statusPull@$h.timer"
-			echo "Promoted statusSample/statusPull → statusPull@$h (timer restarted)"
+			echo "Promoted services/status/statusPull → statusPull@$h (timer restarted)"
 		fi
 	done
 
@@ -450,8 +450,8 @@ if [ -d "$ROOT/statusSample" ]; then
 	# at that host's last SUCCESSFUL ship. The stamp is per host and only
 	# written on success, so a failed ship is retried by the next promote. It
 	# cannot see drift made on the host itself; --force ships regardless.
-	if [ -d "$ROOT/statusSample/remote" ]; then
-		rm_hash="$(cd "$ROOT/statusSample/remote" &&
+	if [ -d "$ROOT/services/status/remote" ]; then
+		rm_hash="$(cd "$ROOT/services/status/remote" &&
 			find . -type f -printf '%P %m\n' | LC_ALL=C sort &&
 			find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum)"
 		rm_hash="$(printf '%s' "$rm_hash" | sha256sum | cut -d' ' -f1)"
@@ -460,14 +460,14 @@ if [ -d "$ROOT/statusSample" ]; then
 			if [ "$FORCE" = 0 ] && [ "$(cat "$rm_stamp" 2>/dev/null)" = "$rm_hash" ]; then
 				continue # unchanged since the last successful ship
 			fi
-			if tar -C "$ROOT/statusSample/remote" -cf - . |
+			if tar -C "$ROOT/services/status/remote" -cf - . |
 				ssh -o BatchMode=yes -o ConnectTimeout=8 "robin@$h.dreamstation.systems" \
 					'rm -rf ~/.statusSample.deploy && mkdir ~/.statusSample.deploy &&
 					 tar -C ~/.statusSample.deploy -xf - &&
 					 sudo bash ~/.statusSample.deploy/install.sh'; then
 				printf '%s\n' "$rm_hash" >"$rm_stamp"
 			else
-				echo "WARNING: could not deploy statusSample/remote to $h — skipped." >&2
+				echo "WARNING: could not deploy services/status/remote to $h — skipped." >&2
 			fi
 		done
 	fi
@@ -481,18 +481,18 @@ fi
 # deliberately NOT created here (secrets/identity; this repo is public) — see
 # ~/configNotes/lawa.txt, "The public page". Without that user the timer is
 # installed but every run fails harmlessly and the page shows its stub.
-if [ -d "$ROOT/buildTimeTools/lawaPage" ]; then
+if [ -d "$ROOT/services/lawa" ]; then
 	lp_changed=0
 	for s in lawaPage.pl lawaPublish.pl; do
-		if ! same "$ROOT/buildTimeTools/lawaPage/$s" "/usr/local/bin/$s"; then
-			sudo install -m755 -o root -g root "$ROOT/buildTimeTools/lawaPage/$s" "/usr/local/bin/$s"
+		if ! same "$ROOT/services/lawa/$s" "/usr/local/bin/$s"; then
+			sudo install -m755 -o root -g root "$ROOT/services/lawa/$s" "/usr/local/bin/$s"
 			lp_changed=1
 		fi
 	done
 	lp_units=0
 	for u in lawaPage.service lawaPage.timer; do
-		if ! same "$ROOT/buildTimeTools/lawaPage/$u" "/etc/systemd/system/$u"; then
-			sudo install -m644 -o root -g root "$ROOT/buildTimeTools/lawaPage/$u" "/etc/systemd/system/$u"
+		if ! same "$ROOT/services/lawa/$u" "/etc/systemd/system/$u"; then
+			sudo install -m644 -o root -g root "$ROOT/services/lawa/$u" "/etc/systemd/system/$u"
 			lp_units=1
 		fi
 	done
@@ -503,7 +503,7 @@ if [ -d "$ROOT/buildTimeTools/lawaPage" ]; then
 		# Render now rather than in five minutes. A failure here (starport
 		# down) must not stop a promote: the page says its numbers are old.
 		sudo systemctl start lawaPage.service || echo "WARNING: first lawaPage run failed — see journalctl -u lawaPage" >&2
-		echo "Promoted buildTimeTools/lawaPage/ → /usr/local/bin + systemd (timer restarted)"
+		echo "Promoted services/lawa/ → /usr/local/bin + systemd (timer restarted)"
 	fi
 fi
 
@@ -513,7 +513,7 @@ fi
 # installed, so the sequence here is install -> `nginx -t` -> roll back on
 # failure. A pre-existing failure is reported and skipped, not "fixed". See
 # nginx.txt.
-if [ -d "$ROOT/fhs/etc/nginx" ]; then
+if [ -d "$ROOT/config/etc/nginx" ]; then
 	if ! sudo nginx -t >/dev/null 2>&1; then
 		echo "SKIP: /etc/nginx is already failing nginx -t before this promote touched it." >&2
 		sudo nginx -t || true
@@ -530,7 +530,7 @@ if [ -d "$ROOT/fhs/etc/nginx" ]; then
 		shift 2
 		mkdir -p "$backup/$dest"
 		for f in "$@"; do
-			if ! same "$ROOT/fhs/etc/nginx/$sub/$f" "/etc/nginx/$dest/$f"; then
+			if ! same "$ROOT/config/etc/nginx/$sub/$f" "/etc/nginx/$dest/$f"; then
 				if [ -f "/etc/nginx/$dest/$f" ]; then
 					sudo cp -p "/etc/nginx/$dest/$f" "$backup/$dest/$f"
 				else
@@ -539,7 +539,7 @@ if [ -d "$ROOT/fhs/etc/nginx" ]; then
 					touch "$backup/$dest/$f.ABSENT"
 				fi
 				sudo install -m644 -o root -g root \
-					"$ROOT/fhs/etc/nginx/$sub/$f" "/etc/nginx/$dest/$f"
+					"$ROOT/config/etc/nginx/$sub/$f" "/etc/nginx/$dest/$f"
 				nginx_changed=1
 			fi
 		done
@@ -571,7 +571,7 @@ if [ -d "$ROOT/fhs/etc/nginx" ]; then
 	if [ "$nginx_changed" = 1 ]; then
 		if sudo nginx -t >/dev/null 2>&1; then
 			sudo systemctl reload nginx
-			echo "Promoted fhs/etc/nginx/ → /etc/nginx (reloaded)"
+			echo "Promoted config/etc/nginx/ → /etc/nginx (reloaded)"
 		else
 			echo "ABORT: new nginx config fails nginx -t — rolling back." >&2
 			sudo nginx -t || true # show the user why
@@ -586,7 +586,7 @@ if [ -d "$ROOT/fhs/etc/nginx" ]; then
 	fi
 fi
 
-# ----------------------------------------------------------------------- fhs/etc/
+# ----------------------------------------------------------------------- config/etc/
 #
 # Single files across five /etc locations, all gated offline earlier. Remaining
 # risk here is behavioural, not syntactic, so each service is restarted, PROBED
@@ -594,7 +594,7 @@ fi
 # probe can only run post-restart (no config test, no second instance), so a
 # bad config costs seconds of downtime. See githooks.txt, "promote: the rest
 # of the tree".
-if [ -d "$ROOT/fhs/etc" ]; then
+if [ -d "$ROOT/config/etc" ]; then
 	etc_backup="$(mktemp -d)"
 	# Keeps the nginx block's backup dir in the trap too — a bare `trap ... EXIT`
 	# here would REPLACE that handler and leak it.
@@ -602,9 +602,9 @@ if [ -d "$ROOT/fhs/etc" ]; then
 	etc_changed=()
 
 	for rel in "${ETC_FILES[@]}"; do
-		src="$ROOT/fhs/etc/$rel"
+		src="$ROOT/config/etc/$rel"
 		if [ ! -f "$src" ]; then
-			echo "ABORT: fhs/etc/$rel is in ETC_FILES but missing from the repo." >&2
+			echo "ABORT: config/etc/$rel is in ETC_FILES but missing from the repo." >&2
 			exit 1
 		fi
 		if ! same "$src" "/etc/$rel"; then
@@ -671,7 +671,7 @@ if [ -d "$ROOT/fhs/etc" ]; then
 	if etc_did_change default/gophernicus; then
 		sudo systemctl restart gophernicus.socket
 		if probe_gopher; then
-			echo "Promoted fhs/etc/default/gophernicus (gophernicus.socket restarted)"
+			echo "Promoted config/etc/default/gophernicus (gophernicus.socket restarted)"
 		else
 			echo "ABORT: gopher :70 stopped answering after the config change —" >&2
 			echo "       rolling back and restarting." >&2
@@ -687,7 +687,7 @@ if [ -d "$ROOT/fhs/etc" ]; then
 	if etc_did_change molly-brown/dreamstation.conf; then
 		sudo systemctl restart molly-brown@dreamstation
 		if probe_gemini; then
-			echo "Promoted fhs/etc/molly-brown/dreamstation.conf (molly-brown@dreamstation restarted)"
+			echo "Promoted config/etc/molly-brown/dreamstation.conf (molly-brown@dreamstation restarted)"
 		else
 			echo "ABORT: gemini :1965 did not come back after the config change —" >&2
 			echo "       rolling back and restarting." >&2
@@ -706,7 +706,7 @@ if [ -d "$ROOT/fhs/etc" ]; then
 		etc_did_change fail2ban/filter.d/molly-brown.conf; then
 		if sudo fail2ban-client --test >/dev/null 2>&1; then
 			sudo systemctl reload fail2ban
-			echo "Promoted fhs/etc/fail2ban/filter.d/* (fail2ban reloaded)"
+			echo "Promoted config/etc/fail2ban/filter.d/* (fail2ban reloaded)"
 		else
 			echo "ABORT: fail2ban-client --test fails with the new filters — rolling back." >&2
 			sudo fail2ban-client --test 2>&1 | tail -5 | sed 's/^/      /' >&2
@@ -721,7 +721,7 @@ if [ -d "$ROOT/fhs/etc" ]; then
 	# -- logrotate: nothing runs it on our behalf and nothing needs reloading;
 	# the parse gate above is the whole check.
 	if etc_did_change logrotate.d/gophernicus; then
-		echo "Promoted fhs/etc/logrotate.d/gophernicus"
+		echo "Promoted config/etc/logrotate.d/gophernicus"
 	fi
 fi
 
@@ -729,8 +729,8 @@ fi
 #
 # Reached only if everything above succeeded. Records the commit that is now
 # live, which dangerouslyDeployImmediately.sh compares against to skip a
-# no-op promote. Written only from a CLEAN tree: gopher/gemini/cgi/etc. come
-# from the working tree, so a dirty promote is not "HEAD" and must not claim
+# no-op promote. Written only from a CLEAN tree: the docroots, services/ and config/
+# come from the working tree, so a dirty promote is not "HEAD" and must not claim
 # to be — otherwise reverting those edits would leave a clean tree, a matching
 # stamp, and uncommitted bytes live. See githooks.txt, "promote stamps".
 if [ -z "$(git -C "$ROOT" status --porcelain 2>/dev/null)" ]; then
