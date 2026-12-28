@@ -277,7 +277,7 @@ sudo find /srv/http -path /srv/http/fortunes -prune -o -exec chmod u=rwX,go=rX {
 echo "Promoted $STAGING → /srv/http"
 
 # ------------------------------------------------------------------------ cgi
-if [ -d "$ROOT/cgi" ]; then
+if [ -d "$ROOT/services/cgi" ]; then
 	sudo mkdir -p /srv/cgi
 	sudo rsync -a --delete "$ROOT/services/cgi/" /srv/cgi/
 
