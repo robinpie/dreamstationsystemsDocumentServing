@@ -3,7 +3,7 @@ id: blackjack1025
 kind: post
 title: “1025/tcp network blackjack”: who deals blackjack on port 1025?
 date: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-27
 description: Why “network blackjack” is in every port registry, traced back through the Assigned Numbers RFCs and Usenet to a 1986 net.sources.games post.
 pangram: https://www.pangram.com/history/9410ff7c-6bb8-4e52-b95d-338706fb4ccf?ucc=aqorGYDze3m
 html.style: |

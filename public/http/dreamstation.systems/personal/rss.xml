@@ -504,10 +504,10 @@ Human‐written: &amp;lt;https://www.pangram.com/history/0e8cdc31-b349-4f9f-906b
     <item>
       <title>“1025/tcp network blackjack”: who deals blackjack on port 1025?</title>
       <link>https://dreamstation.systems/personal/blackjack1025.html</link>
-      <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://dreamstation.systems/personal/blackjack1025.html</guid>
       <description>Why “network blackjack” is in every port registry, traced back through the Assigned Numbers RFCs and Usenet to a 1986 net.sources.games post.</description>
-      <content:encoded>&lt;p class="dateline"&gt;&lt;time datetime="2026-10-26"&gt;2026-10-26&lt;/time&gt;&lt;/p&gt;
+      <content:encoded>&lt;p class="dateline"&gt;&lt;time datetime="2026-10-26"&gt;2026-10-26&lt;/time&gt;, edited &lt;time datetime="2026-12-27"&gt;2026-12-27&lt;/time&gt;&lt;/p&gt;
 
     &lt;p&gt;Why is “network blackjack” in every port registry? Where’s the original reference implementation of network blackjack?&lt;/p&gt;
 
