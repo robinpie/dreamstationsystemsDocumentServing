@@ -3,13 +3,41 @@
   <title>robin’s blog</title>
   <subtitle>the least consistent blog on the W3</subtitle>
   <id>https://dreamstation.systems/personal/blog.html</id>
-  <updated>2026-12-27T00:00:00Z</updated>
+  <updated>2026-12-28T00:00:00Z</updated>
   <link rel="alternate" type="text/html" href="https://dreamstation.systems/personal/blog.html"/>
   <link rel="self" type="application/atom+xml" href="https://dreamstation.systems/personal/feed.xml"/>
   <author>
     <name>robin</name>
     <email>robin@dreamstation.systems</email>
   </author>
+  <entry>
+    <title>Why you can’t have more than 2,322,868 similarly‐named files in a single directory on Windows</title>
+    <id>https://dreamstation.systems/personal/win83names.html</id>
+    <link rel="alternate" type="text/html" href="https://dreamstation.systems/personal/win83names.html"/>
+    <published>2026-12-28T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">The limits of the 8.3 filename alias algorithm</summary>
+    <content type="html">&lt;p class="dateline"&gt;&lt;time datetime="2026-12-28"&gt;2026-12-28&lt;/time&gt;&lt;/p&gt;
+
+    &lt;p&gt;Back when dinosaurs roamed the Earth, the FAT filesystem could only store filenames of up to eight characters, plus a filename extension of at most three characters. These limitations leaked into DOS semantics, and in turn Win16 semantics.&lt;/p&gt;
+
+    &lt;p&gt;Of course, since things rely on this to this day, Windows automatically generates 8.3 aliases for every file, even on NTFS (in fact, since Windows 8, by default, &lt;em&gt;only&lt;/em&gt; on your system drive or on actual VFAT disks). If you create &lt;code&gt;Long Long Filename.TXT&lt;/code&gt;, you’ll also be able to access it as &lt;code&gt;LONGLO~1.TXT&lt;/code&gt;. If you then create &lt;code&gt;Long Long Filename Two.TXT&lt;/code&gt;, you’ll also get &lt;code&gt;LONGLO~2.TXT&lt;/code&gt;, and so on.&lt;/p&gt;
+
+    &lt;p&gt;If you’re a Windows power user, you probably knew that all already, but there is some more detail to how Windows generates 8.3 aliases when the simple scheme gets exhausted.&lt;/p&gt;
+
+    &lt;ol&gt;
+      &lt;li&gt;If you create a bunch of files with similar names to &lt;code&gt;Long Long Filename.TXT&lt;/code&gt;, you’ll get &lt;code&gt;LONGLO~1.TXT&lt;/code&gt;, then &lt;code&gt;LONGLO~2.TXT&lt;/code&gt;, then &lt;code&gt;LONGLO~3.TXT&lt;/code&gt;, &lt;code&gt;LONGLO~4.TXT&lt;/code&gt;.&lt;/li&gt;
+      &lt;li&gt;If you create another similarly named file after that, you’ll get a different scheme: you’ll get something like &lt;code&gt;LOABCD~1.TXT&lt;/code&gt;, where &lt;code&gt;ABCD&lt;/code&gt; is a hexadecimal form of a weird nonstandard hash‐like thing derived from the long filename. Create another similarly named file that hashes to something different, you get something like &lt;code&gt;LO1234~1.TXT&lt;/code&gt;. Create another file that hashes to the same thing as another file (really common, since the hash is only 16 bits), and you get &lt;code&gt;LOABCD~2.TXT&lt;/code&gt;. Unlike the first scheme, &lt;code&gt;LOABCD~2.TXT&lt;/code&gt; can go to 9.&lt;/li&gt;
+      &lt;li&gt;If you max out all 9 possible names for a given hash, Windows perturbs the hashing algorithm and checks again until it can save a file under another hash. A surprisingly common performance pitfall on Windows servers is having a bunch of files named something like &lt;code&gt;log-2026xxxxxxxxxxxxxx.txt&lt;/code&gt; in a single directory, getting to this point, and file creation slowing down dramatically as Windows sometimes has to perturb the hash several times to get a free 8.3 name.&lt;/li&gt;
+      &lt;li&gt;The performance of file creation would have ground to a halt by now, but if you somehow exhaust all 9 possible names for every possible hash, Windows chops a digit off the hash and starts calling files &lt;code&gt;LOABC~10.TXT&lt;/code&gt; to &lt;code&gt;LOABC~99.TXT&lt;/code&gt;, where &lt;code&gt;ABC&lt;/code&gt; is the hash. Exhaust every possible name for every hash &lt;em&gt;there&lt;/em&gt;, and you get &lt;code&gt;LOAB~100.TXT&lt;/code&gt; to &lt;code&gt;LOAB~999.TXT&lt;/code&gt;, then &lt;code&gt;LOA~1000.TXT&lt;/code&gt; to &lt;code&gt;LOA~9999.TXT&lt;/code&gt;.&lt;/li&gt;
+      &lt;li&gt;Keep making files, and you get &lt;code&gt;LO~10000.TXT&lt;/code&gt; to &lt;code&gt;LO~99999.TXT&lt;/code&gt; with no hash, then &lt;code&gt;L~100000.TXT&lt;/code&gt; to &lt;code&gt;L~999999.TXT&lt;/code&gt; with only one letter of the filename remaining.&lt;/li&gt;
+      &lt;li&gt;After this, trying to create another similarly‐named file in PowerShell will straight up fail with “The requested operation could not be completed due to a file system limitation.” I’m not sure why they decided to make it just fail here — if we just did 8 random alphanumeric characters, there would be over a trillion possible names (NTFS supports at most 2^32 − 1 files per volume, so this would make that limit impossible to hit.) If anyone knows more about this than me, &lt;a href="mailto:robin@dreamstation.systems"&gt;I’d love to hear about it!&lt;/a&gt;&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;hr&gt;
+
+    &lt;p&gt;Okay, this is one of the instances where I’m putting something simple here (what happens after stage 3) because I couldn’t find the information elsewhere and I wanted to make it Googleable.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Running a website and an NTP server on a 30‐year‐old Pentium MMX laptop over a 115,200 baud serial line</title>
     <id>https://dreamstation.systems/personal/leakypiping.html</id>

@@ -1,0 +1,26 @@
+# Why you can’t have more than 2,322,868 similarly‐named files in a single directory on Windows
+
+Back when dinosaurs roamed the Earth, the FAT filesystem could only store filenames of up to eight characters, plus a filename extension of at most three characters. These limitations leaked into DOS semantics, and in turn Win16 semantics.
+
+Of course, since things rely on this to this day, Windows automatically generates 8.3 aliases for every file, even on NTFS (in fact, since Windows 8, by default, *only* on your system drive or on actual VFAT disks). If you create Long Long Filename.TXT, you’ll also be able to access it as LONGLO~1.TXT. If you then create Long Long Filename Two.TXT, you’ll also get LONGLO~2.TXT, and so on.
+
+If you’re a Windows power user, you probably knew that all already, but there is some more detail to how Windows generates 8.3 aliases when the simple scheme gets exhausted.
+
+1. If you create a bunch of files with similar names to Long Long Filename.TXT, you’ll get LONGLO~1.TXT, then LONGLO~2.TXT, then LONGLO~3.TXT, LONGLO~4.TXT.
+2. If you create another similarly named file after that, you’ll get a different scheme: you’ll get something like LOABCD~1.TXT, where ABCD is a hexadecimal form of a weird nonstandard hash‐like thing derived from the long filename. Create another similarly named file that hashes to something different, you get something like LO1234~1.TXT. Create another file that hashes to the same thing as another file (really common, since the hash is only 16 bits), and you get LOABCD~2.TXT. Unlike the first scheme, LOABCD~2.TXT can go to 9.
+3. If you max out all 9 possible names for a given hash, Windows perturbs the hashing algorithm and checks again until it can save a file under another hash. A surprisingly common performance pitfall on Windows servers is having a bunch of files named something like log-2026xxxxxxxxxxxxxx.txt in a single directory, getting to this point, and file creation slowing down dramatically as Windows sometimes has to perturb the hash several times to get a free 8.3 name.
+4. The performance of file creation would have ground to a halt by now, but if you somehow exhaust all 9 possible names for every possible hash, Windows chops a digit off the hash and starts calling files LOABC~10.TXT to LOABC~99.TXT, where ABC is the hash. Exhaust every possible name for every hash *there*, and you get LOAB~100.TXT to LOAB~999.TXT, then LOA~1000.TXT to LOA~9999.TXT.
+5. Keep making files, and you get LO~10000.TXT to LO~99999.TXT with no hash, then L~100000.TXT to L~999999.TXT with only one letter of the filename remaining.
+6. After this, trying to create another similarly‐named file in PowerShell will straight up fail with “The requested operation could not be completed due to a file system limitation.” I’m not sure why they decided to make it just fail here — if we just did 8 random alphanumeric characters, there would be over a trillion possible names (NTFS supports at most 2^32 − 1 files per volume, so this would make that limit impossible to hit.) If anyone knows more about this than me, I’d love to hear about it!
+
+=> mailto:robin@dreamstation.systems   I’d love to hear about it!
+
+---
+
+Okay, this is one of the instances where I’m putting something simple here (what happens after stage 3) because I couldn’t find the information elsewhere and I wanted to make it Googleable.
+
+I’m graduating in IT in May 2027 and I’m looking for work.
+=> https://dreamstation.systems/resume.html   Résumé
+
+=> /blog/   back to blog
+=> /        back to home

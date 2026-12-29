@@ -1,5 +1,6 @@
 # blog
 
+=> win83names.gmi      Why you can’t have more than 2,322,868 similarly‐named files in a single directory on Windows | 2026-12-28
 => leakypiping.gmi     Running a website and an NTP server on a 30‐year‐old Pentium MMX laptop over a 115,200 baud serial line | 2026-12-27
 => ntpscanners.gmi     Port scanners running NTP Pool servers to find live IPv6 hosts | 2026-12-17
 => pingplace.gmi       pingplace | 2026-12-15
