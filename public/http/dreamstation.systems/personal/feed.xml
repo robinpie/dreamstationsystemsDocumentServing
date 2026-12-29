@@ -3,7 +3,7 @@
   <title>robin’s blog</title>
   <subtitle>the least consistent blog on the W3</subtitle>
   <id>https://dreamstation.systems/personal/blog.html</id>
-  <updated>2026-12-28T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
   <link rel="alternate" type="text/html" href="https://dreamstation.systems/personal/blog.html"/>
   <link rel="self" type="application/atom+xml" href="https://dreamstation.systems/personal/feed.xml"/>
   <author>
@@ -546,9 +546,9 @@ Human‐written: &amp;lt;https://www.pangram.com/history/0e8cdc31-b349-4f9f-906b
     <id>https://dreamstation.systems/personal/blackjack1025.html</id>
     <link rel="alternate" type="text/html" href="https://dreamstation.systems/personal/blackjack1025.html"/>
     <published>2026-10-26T00:00:00Z</published>
-    <updated>2026-12-27T00:00:00Z</updated>
+    <updated>2026-12-29T00:00:00Z</updated>
     <summary type="text">Why “network blackjack” is in every port registry, traced back through the Assigned Numbers RFCs and Usenet to a 1986 net.sources.games post.</summary>
-    <content type="html">&lt;p class="dateline"&gt;&lt;time datetime="2026-10-26"&gt;2026-10-26&lt;/time&gt;, edited &lt;time datetime="2026-12-27"&gt;2026-12-27&lt;/time&gt;&lt;/p&gt;
+    <content type="html">&lt;p class="dateline"&gt;&lt;time datetime="2026-10-26"&gt;2026-10-26&lt;/time&gt;, edited &lt;time datetime="2026-12-29"&gt;2026-12-29&lt;/time&gt;&lt;/p&gt;
 
     &lt;p&gt;Why is “network blackjack” in every port registry? Where’s the original reference implementation of network blackjack?&lt;/p&gt;
 
@@ -620,9 +620,27 @@ to /etc/services&lt;/pre&gt;
 
     &lt;p&gt;I reached out to Jonathan Hue (I’m pretty confident I traced him to the right guy — he mentioned his contemporary employer in other Usenet posts and I found a matching Jonathan Hue on LinkedIn) via LinkedIn and a guessed current‐employer email 10 days ago and haven’t heard back. I’ll update this if I hear back from him. If you know him, please &lt;a href="mailto:robin@dreamstation.systems"&gt;try to get me in contact with him&lt;/a&gt;. I’d like to ask him a bit more about this, get comment on this, and see if he’ll formally release it under an open‐source license.&lt;/p&gt;
 
-    &lt;h2&gt;&lt;strong&gt;Update: I heard back from Jon! Will share more later.&lt;/strong&gt;&lt;/h2&gt;
+    &lt;h2&gt;&lt;strong&gt;Update: I heard back from Jon!&lt;/strong&gt;&lt;/h2&gt;
 
-    &lt;p&gt;I’ve heard back from Jon, and am still waiting on permission to share more, but the code is MIT licensed now, and Jon fixed some stuff preventing it from running on modern systems! &lt;a href="https://github.com/jonathanhue/netbj"&gt;Jon’s repo&lt;/a&gt;. &lt;a href="https://github.com/robinpie/modernbj"&gt;I forked it&lt;/a&gt; and added IPv6 some stuff, hardened it a bit, and made it compile against modern ncurses.&lt;/p&gt;</content>
+    &lt;p&gt;The code is MIT licensed now, and Jon fixed some stuff preventing it from running on modern systems! &lt;a href="https://github.com/jonathanhue/netbj"&gt;Jon’s repo&lt;/a&gt;. I also &lt;a href="https://github.com/robinpie/modernbj"&gt;forked it&lt;/a&gt; and added IPv6 some stuff, hardened it a bit, and made it compile against modern ncurses.&lt;/p&gt;
+
+    &lt;p&gt;Jon told me:&lt;/p&gt;
+
+    &lt;blockquote&gt;
+      &lt;p&gt;Hahaha.  Yes, I did write that something like 40 years ago, as one of my first C programs, and yes, that is where port 1025 assigned to network blackjack came from.  There are a lot of rumors about where that port assignment came from, but the correct answer was that it was defined in the sources that I posted to the USENET newsgroup net.sources.unix or net.sources.games or whatever it was called.  I actually have a "shar" file of it that I found on an archive site a few years ago, and I've been meaning to resurrect it, and see what changes would be needed to compile it on a comtemporary Linux system.&lt;/p&gt;
+    &lt;/blockquote&gt;
+
+    &lt;blockquote&gt;
+      &lt;p&gt;I modeled my game after a network poker game posted to USENET earlier.  I think they used port 1024, so I just picked the next higher unprivileged port.&lt;/p&gt;
+    &lt;/blockquote&gt;
+
+    &lt;blockquote&gt;
+      &lt;p&gt;[…] Anyway, I threw the code up on github and fixed the most gross errors that prevented it from running on an x86/Linux system.  It runs, though I thought I was a better programmer in 1986 than the code reflects lol.&lt;/p&gt;
+    &lt;/blockquote&gt;
+
+    &lt;blockquote&gt;
+      &lt;p&gt;I must have added more features and not posted them, because I recall having added a "help" feature where you could ask what action basic strategy would recommend if you weren't sure what to do, and I think I had a hidden card count feature so you could test your ability to count cards.  I think back then I had just become of legal age to gamble in Nevada, and was probably spending too much time in the casinos after a day of skiing.&lt;/p&gt;
+    &lt;/blockquote&gt;</content>
   </entry>
   <entry>
     <title>Photos from my 4th generation iPod Touch</title>

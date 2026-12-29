@@ -29,7 +29,7 @@
   <meta property="og:site_name" content="robin’s page">
   <meta property="og:locale" content="en_US">
   <meta property="article:published_time" content="2026-10-26">
-  <meta property="article:modified_time" content="2026-12-27">
+  <meta property="article:modified_time" content="2026-12-29">
   <meta property="article:author" content="https://dreamstation.systems/professional/">
   <meta name="twitter:card" content="summary">
 
@@ -50,7 +50,7 @@
         "description": "Why “network blackjack” is in every port registry, traced back through the Assigned Numbers RFCs and Usenet to a 1986 net.sources.games post.",
         "inLanguage": "en",
         "datePublished": "2026-10-26",
-        "dateModified": "2026-12-27",
+        "dateModified": "2026-12-29",
         "author": { "@id": "https://dreamstation.systems/professional/#robin" },
         "publisher": { "@id": "https://dreamstation.systems/professional/#robin" },
         "isPartOf": { "@id": "https://dreamstation.systems/personal/blog.html#blog" }
@@ -146,7 +146,7 @@
     <!-- The post's own dateline. Cross-checked against the list in
          blog.html by tools/assetsBuild/makeMeta.py, along with the dates in
          the JSON-LD above. -->
-    <p class="dateline"><time datetime="2026-10-26">2026-10-26</time>, edited <time datetime="2026-12-27">2026-12-27</time></p>
+    <p class="dateline"><time datetime="2026-10-26">2026-10-26</time>, edited <time datetime="2026-12-29">2026-12-29</time></p>
 
     <p>Why is “network blackjack” in every port registry? Where’s the original reference implementation of network blackjack?</p>
 
@@ -218,9 +218,27 @@ to /etc/services</pre>
 
     <p>I reached out to Jonathan Hue (I’m pretty confident I traced him to the right guy — he mentioned his contemporary employer in other Usenet posts and I found a matching Jonathan Hue on LinkedIn) via LinkedIn and a guessed current‐employer email 10 days ago and haven’t heard back. I’ll update this if I hear back from him. If you know him, please <a href="mailto:robin@dreamstation.systems">try to get me in contact with him</a>. I’d like to ask him a bit more about this, get comment on this, and see if he’ll formally release it under an open‐source license.</p>
 
-    <h2><strong>Update: I heard back from Jon! Will share more later.</strong></h2>
+    <h2><strong>Update: I heard back from Jon!</strong></h2>
 
-    <p>I’ve heard back from Jon, and am still waiting on permission to share more, but the code is MIT licensed now, and Jon fixed some stuff preventing it from running on modern systems! <a href="https://github.com/jonathanhue/netbj">Jon’s repo</a>. <a href="https://github.com/robinpie/modernbj">I forked it</a> and added IPv6 some stuff, hardened it a bit, and made it compile against modern ncurses.</p>
+    <p>The code is MIT licensed now, and Jon fixed some stuff preventing it from running on modern systems! <a href="https://github.com/jonathanhue/netbj">Jon’s repo</a>. I also <a href="https://github.com/robinpie/modernbj">forked it</a> and added IPv6 some stuff, hardened it a bit, and made it compile against modern ncurses.</p>
+
+    <p>Jon told me:</p>
+
+    <blockquote>
+      <p>Hahaha.  Yes, I did write that something like 40 years ago, as one of my first C programs, and yes, that is where port 1025 assigned to network blackjack came from.  There are a lot of rumors about where that port assignment came from, but the correct answer was that it was defined in the sources that I posted to the USENET newsgroup net.sources.unix or net.sources.games or whatever it was called.  I actually have a "shar" file of it that I found on an archive site a few years ago, and I've been meaning to resurrect it, and see what changes would be needed to compile it on a comtemporary Linux system.</p>
+    </blockquote>
+
+    <blockquote>
+      <p>I modeled my game after a network poker game posted to USENET earlier.  I think they used port 1024, so I just picked the next higher unprivileged port.</p>
+    </blockquote>
+
+    <blockquote>
+      <p>[…] Anyway, I threw the code up on github and fixed the most gross errors that prevented it from running on an x86/Linux system.  It runs, though I thought I was a better programmer in 1986 than the code reflects lol.</p>
+    </blockquote>
+
+    <blockquote>
+      <p>I must have added more features and not posted them, because I recall having added a "help" feature where you could ask what action basic strategy would recommend if you weren't sure what to do, and I think I had a hidden card count feature so you could test your ability to count cards.  I think back then I had just become of legal age to gamble in Nevada, and was probably spending too much time in the casinos after a day of skiing.</p>
+    </blockquote>
 
     <!-- postfoot:start  Bolt-on notice under every post, from
          content/triptych/templates/html/postfoot.inc via

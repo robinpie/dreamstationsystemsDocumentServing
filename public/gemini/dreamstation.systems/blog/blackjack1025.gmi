@@ -88,12 +88,22 @@ I reached out to Jonathan Hue (I’m pretty confident I traced him to the right 
 
 => mailto:robin@dreamstation.systems   robin@dreamstation.systems
 
-## Update: I heard back from Jon! Will share more later.
+## Update: I heard back from Jon!
 
-I’ve heard back from Jon, and am still waiting on permission to share more, but the code is MIT licensed now, and Jon fixed some stuff preventing it from running on modern systems! Jon’s repo. I forked it and added IPv6 some stuff, hardened it a bit, and made it compile against modern ncurses.
+The code is MIT licensed now, and Jon fixed some stuff preventing it from running on modern systems! Jon’s repo. I also forked it and added IPv6 some stuff, hardened it a bit, and made it compile against modern ncurses.
 
 => https://github.com/jonathanhue/netbj   1
 => https://github.com/robinpie/modernbj   1
+
+Jon told me:
+
+> Hahaha.  Yes, I did write that something like 40 years ago, as one of my first C programs, and yes, that is where port 1025 assigned to network blackjack came from.  There are a lot of rumors about where that port assignment came from, but the correct answer was that it was defined in the sources that I posted to the USENET newsgroup net.sources.unix or net.sources.games or whatever it was called.  I actually have a "shar" file of it that I found on an archive site a few years ago, and I've been meaning to resurrect it, and see what changes would be needed to compile it on a comtemporary Linux system.
+
+> I modeled my game after a network poker game posted to USENET earlier.  I think they used port 1024, so I just picked the next higher unprivileged port.
+
+> […] Anyway, I threw the code up on github and fixed the most gross errors that prevented it from running on an x86/Linux system.  It runs, though I thought I was a better programmer in 1986 than the code reflects lol.
+
+> I must have added more features and not posted them, because I recall having added a "help" feature where you could ask what action basic strategy would recommend if you weren't sure what to do, and I think I had a hidden card count feature so you could test your ability to count cards.  I think back then I had just become of legal age to gamble in Nevada, and was probably spending too much time in the casinos after a day of skiing.
 
 I’m graduating in IT in May 2027 and I’m looking for work.
 => https://dreamstation.systems/resume.html   Résumé

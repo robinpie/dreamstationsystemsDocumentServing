@@ -3,7 +3,7 @@ id: blackjack1025
 kind: post
 title: “1025/tcp network blackjack”: who deals blackjack on port 1025?
 date: 2026-10-26
-updated: 2026-12-27
+updated: 2026-12-29
 description: Why “network blackjack” is in every port registry, traced back through the Assigned Numbers RFCs and Usenet to a 1986 net.sources.games post.
 pangram: https://www.pangram.com/history/9410ff7c-6bb8-4e52-b95d-338706fb4ccf?ucc=aqorGYDze3m
 html.style: |
@@ -125,6 +125,16 @@ The code was never formally released under an open‐source license, but I’ll 
 
 I reached out to Jonathan Hue (I’m pretty confident I traced him to the right guy — he mentioned his contemporary employer in other Usenet posts and I found a matching Jonathan Hue on LinkedIn) via LinkedIn and a guessed current‐employer email 10 days ago and haven’t heard back. I’ll update this if I hear back from him. If you know him, please [try to get me in contact with him](@mailme). I’d like to ask him a bit more about this, get comment on this, and see if he’ll formally release it under an open‐source license.
 
-## **Update: I heard back from Jon! Will share more later.**
+## **Update: I heard back from Jon!**
 
-I’ve heard back from Jon, and am still waiting on permission to share more, but the code is MIT licensed now, and Jon fixed some stuff preventing it from running on modern systems! [Jon’s repo](@netbj). [I forked it](@myfork) and added IPv6 some stuff, hardened it a bit, and made it compile against modern ncurses.
+The code is MIT licensed now, and Jon fixed some stuff preventing it from running on modern systems! [Jon’s repo](@netbj). I also [forked it](@myfork) and added IPv6 some stuff, hardened it a bit, and made it compile against modern ncurses.
+
+Jon told me:
+
+> Hahaha.  Yes, I did write that something like 40 years ago, as one of my first C programs, and yes, that is where port 1025 assigned to network blackjack came from.  There are a lot of rumors about where that port assignment came from, but the correct answer was that it was defined in the sources that I posted to the USENET newsgroup net.sources.unix or net.sources.games or whatever it was called.  I actually have a "shar" file of it that I found on an archive site a few years ago, and I've been meaning to resurrect it, and see what changes would be needed to compile it on a comtemporary Linux system.
+
+> I modeled my game after a network poker game posted to USENET earlier.  I think they used port 1024, so I just picked the next higher unprivileged port.
+
+> […] Anyway, I threw the code up on github and fixed the most gross errors that prevented it from running on an x86/Linux system.  It runs, though I thought I was a better programmer in 1986 than the code reflects lol.
+
+> I must have added more features and not posted them, because I recall having added a "help" feature where you could ask what action basic strategy would recommend if you weren't sure what to do, and I think I had a hidden card count feature so you could test your ability to count cards.  I think back then I had just become of legal age to gamble in Nevada, and was probably spending too much time in the casinos after a day of skiing.
