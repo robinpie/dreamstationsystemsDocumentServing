@@ -97,7 +97,6 @@ my name is robin! thinkpad enthusiast, tokiponist, computer infra hobbyist.
 => [convert Hypnospace Outlaw pages to real webpages](@hsp)
 => only=gemini,gopher [Oboe, a general‐purpose programming language I'm co‐creating with Jade K.](@oboe)
 => only=gemini [Jade K.](@sushii)
-=> raw=html   <li><a href="https://github.com/OboeLang/oboe">Oboe</a>, a general‐purpose programming language I'm co‐creating with <a href="https://sushii64.com/">Jade K.</a>.</li>
 
 ## contact
 
