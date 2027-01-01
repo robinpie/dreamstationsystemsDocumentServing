@@ -62,6 +62,7 @@
       <a href="/professional">{{s_professional}}</a>
       <a href="https://grandexchange.dreamstation.systems">{{s_openget}}</a>
       <a href="https://pingplace.dreamstation.systems/">{{s_pingplace}}</a>
+      <a href="https://hallucinagent.dreamstation.systems/">{{s_hallucinagent}}</a>
 
     </nav>
     <div id="theme-switcher" class="theme-switcher">
