@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Things I Had To Find Out That Were Not Easy To Google</title>
+  <meta name="description" content="Some simple facts I couldn’t find on Google, written down so they’re Googleable.">
+  <meta name="author" content="robin">
+  <link rel="canonical" href="https://dreamstation.systems/personal/stihtfotwnetg.html">
+
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <!-- Follows the server-selected theme: nginx maps $theme to a colour and
+       SSI stamps it in, the same way the stylesheet above it is chosen. Four
+       of the five themes are fixed-appearance, so their two values are equal
+       on purpose; only `plain` (browser defaults) really differs. The maps
+       are in config/etc/nginx/sites-available/dreamstation.systems. -->
+  <meta name="theme-color" content="<!--# echo var="theme_color_light" -->" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="<!--# echo var="theme_color_dark" -->" media="(prefers-color-scheme: dark)">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Simple Things I Had To Find Out That Were Not Easy To Google">
+  <meta property="og:description" content="Some simple facts I couldn’t find on Google, written down so they’re Googleable.">
+  <meta property="og:url" content="https://dreamstation.systems/personal/stihtfotwnetg.html">
+  <meta property="og:site_name" content="robin’s page">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+
+
+
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="themes/<!--# echo var="theme" -->.css">
+</head>
+<body>
+  <!-- FIRST thing in the document, so it is the first tab stop under every
+       theme. It used to live in chrome/top.html, which meant it existed only
+       under ubuntu804 and the other four themes shipped no skip link at all —
+       while the accessibilitySummary on the #website node in
+       /professional/index.html claims one for the whole site. Being here it
+       also precedes the chrome include below, so it stays ahead of the
+       desktop's six menus and the nav row.
+
+       base.css holds it off-screen until focus; ubuntu804.css restyles it to
+       match the desktop. Geometry is unchanged by the move: it is absolutely
+       positioned against the initial containing block either way, since
+       neither .desktop nor body is positioned. -->
+  <a class="skip" href="#content">Skip to page content</a>
+  <!-- The ubuntu804 theme wraps this page in a picture of an Ubuntu 8.04
+       desktop. The chrome is three fragments under chrome/, pulled in by
+       nginx; every other theme expands these to nothing. chrome/top.html
+       explains the split, and why the title and path are handed in by hand. -->
+<!--# if expr="$theme = ubuntu804" --><!--# set var="wtitle" value="Simple Things I Had To Find Out That Were Not Easy To Google" --><!--# set var="path" value="$document_uri" --><!--# include virtual="/personal/chrome/top.html" --><!--# endif -->
+  <header class="site-header">
+    <nav class="site-nav">
+      <a href="index.html">🏠 home</a>
+      <a href="blog.html">📓 blog</a>
+      <a href="/professional">💼 my professional site</a>
+      <a href="https://grandexchange.dreamstation.systems">📈 OpenGET</a>
+      <a href="https://pingplace.dreamstation.systems/">🎨 pingplace</a>
+      <a href="https://hallucinagent.dreamstation.systems/">🤖 Hallucinagent</a>
+      <a href="stihtfotwnetg.html">🔍 STIHTFOTWNETG</a>
+
+    </nav>
+    <div id="theme-switcher" class="theme-switcher">
+      <!-- Protocol switcher: the same page over HTTP, HTTPS or the onion
+           service. Also a plain GET form with no JavaScript; nginx answers it
+           with a redirect (the /personal/proto/ location in
+           config/etc/nginx/snippets/theme.conf). The hidden field carries the current
+           theme across, since the cookie does not follow to another origin. -->
+      <form method="get" action="/personal/proto<!--# echo var="document_uri" -->">
+        <input type="hidden" name="theme" value="<!--# echo var="theme" -->">
+        <select name="to" aria-label="Protocol">
+          <option value="https"<!--# if expr="$proto_now = https" --> selected<!--# endif -->>HTTPS</option>
+          <option value="http"<!--# if expr="$proto_now = http" --> selected<!--# endif -->>HTTP</option>
+          <option value="onion"<!--# if expr="$proto_now = onion" --> selected<!--# endif -->>.onion (Tor)</option>
+        </select>
+        <button type="submit">Go</button>
+      </form>
+      <!-- A GET form, so switching themes is a plain form submission to
+           ?theme=<id> and needs no JavaScript. nginx reads the parameter and
+           SSI stamps the choice back in below - see config/etc/nginx/snippets/theme.conf. -->
+      <form method="get">
+        <select name="theme" aria-label="Theme">
+          <option value="gtk2"<!--# if expr="$theme = gtk2" --> selected<!--# endif -->>GTK2</option>
+          <option value="motif"<!--# if expr="$theme = motif" --> selected<!--# endif -->>Motif</option>
+          <option value="skeuslop"<!--# if expr="$theme = skeuslop" --> selected<!--# endif -->>skeuslop</option>
+          <option value="ubuntu804"<!--# if expr="$theme = ubuntu804" --> selected<!--# endif -->>Ubuntu 8.04</option>
+          <option value="plain"<!--# if expr="$theme = plain" --> selected<!--# endif -->>Plain</option>
+        </select>
+        <button type="submit">Apply</button>
+      </form>
+      <!-- Christmas lights off-switch. Not a form: the themes hide the bulbs
+           with :root:has(#xmas-lights:not(:checked)), so it is CSS only and
+           lasts until you leave the page. Unticked by default: lights off. plain has no lights, so no box. -->
+<!--# if expr="$theme != plain" -->      <label class="xmas-toggle"><input type="checkbox" id="xmas-lights"> 🎄 lights</label>
+<!--# endif -->    </div>
+  </header>
+<!--# if expr="$theme = ubuntu804" --><!--# include virtual="/personal/chrome/mid.html" --><!--# endif -->
+
+  <main id="content">
+    <h1>Simple Things I Had To Find Out That Were Not Easy To Google</h1>
+
+    <p>None of this is particularly interesting, but these are some very simple facts that I couldn’t find on Google and I wanted to make Googleable.</p>
+
+    <ol>
+      <li><a href="win83names.html">The final limits of the Windows 8.3 name algorithm</a></li>
+      <li>
+        <p>The maximum size TXT record that popular public recursive DNS resolvers will serve, plus other weird DNS shit, as of 2027-01-01:</p>
+        <table>
+          <thead>
+            <tr><th>Resolver</th><th>IPv4 addresses</th><th>IPv6 addresses</th><th>Max wire TXT RDATA</th><th>Max character data</th><th>Max response</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Cloudflare</td><td>1.1.1.1, 1.0.0.1</td><td>2606:4700:4700::1111, ::1001</td><td>65,356</td><td>65,100</td><td>65,535</td></tr>
+            <tr><td>Google</td><td>8.8.8.8, 8.8.4.4</td><td>2001:4860:4860::8888, ::8844</td><td>65,356</td><td>65,100</td><td>65,535</td></tr>
+            <tr><td>Quad9</td><td>9.9.9.9, 149.112.112.112</td><td>2620:fe::fe, 2620:fe::9</td><td>65,356</td><td>65,100</td><td>65,535</td></tr>
+            <tr><td>OpenDNS</td><td>208.67.222.222, 208.67.220.220</td><td>2620:119:35::35, 2620:119:53::53</td><td>65,356</td><td>65,100</td><td>65,535</td></tr>
+            <tr><td>DNS.SB</td><td>185.222.222.222, 45.11.45.11</td><td>2a09::, 2a11::</td><td>65,356</td><td>65,100</td><td>65,535</td></tr>
+            <tr><td>Comodo</td><td>8.26.56.26</td><td></td><td>65,356</td><td>65,100</td><td>65,535</td></tr>
+            <tr><td>Yandex</td><td>77.88.8.8</td><td>2a02:6b8::feed:0ff, 2a02:6b8:0:1::feed:0ff</td><td>65,356</td><td>65,100</td><td>65,535</td></tr>
+            <tr><td>Level3</td><td>4.2.2.1</td><td></td><td>65,356</td><td>65,100</td><td>65,535</td></tr>
+            <tr><td>AdGuard DNS</td><td>94.140.14.14, 94.140.15.15</td><td>2a10:50c0::ad1:ff, ::ad2:ff</td><td>65,354</td><td>65,098</td><td>65,533</td></tr>
+            <tr><td>Control D</td><td>76.76.2.0</td><td>2606:1a40::, 2606:1a40:1::</td><td>65,356 with <code>+nocookie</code></td><td>65,100</td><td>65,535</td></tr>
+            <tr><td>CleanBrowsing (non‐validating)</td><td>185.228.168.9</td><td></td><td>65,472</td><td>65,216</td><td>65,535</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>Tested with 1‐char owner (<code>a.dreamstation.systems</code>), RRSIG from <code>ns1.dreamstation.systems</code>, and a TCP query with DO=1</li>
+          <li>Longer owner shrinks the max by the QNAME delta: 21‐char owner gave 65,336 wire / 65,080 chars / 65,535 response</li>
+          <li>Wire RDATA includes 1‐byte length prefixes; max records used 256 strings; character data = wire RDATA − 256.</li>
+          <li>AdGuard caps the DNSSEC response at 65,533 bytes (65,335 returns TC even over TCP; DO=0 can serve full 65,356).</li>
+          <li>Control D adds a 12‐byte EDNS COOKIE unless <code>+nocookie</code>; with COOKIE the short‐owner cap is 65,344 wire (long‐owner measured max 65,324).</li>
+          <li>CleanBrowsing does not validate DNSSEC (no <code>ad</code>, strips RRSIG), so it can serve unsigned records above the signed limit</li>
+        </ul>
+      </li>
+    </ol>
+
+    <p>This will likely be updated with many more things.</p>
+  </main>
+  <footer>
+    <ul class="badges">
+    <!-- badges:start GENERATED by tools/assetsBuild/badgeBuild.pl from content/webBadges.csv - do not edit -->
+        <li><a href="https://eightyeightthirty.one/"><picture><source srcset="badges/88x31.webp" type="image/webp"><source srcset="badges/88x31.jxl" type="image/jxl"><source srcset="badges/88x31.png" type="image/png"><source srcset="badges/88x31.avif" type="image/avif"><img src="badges/88x31.png" alt="eightyeightthirty.one" width="88" height="31" loading="lazy"></picture></a></li>
+        <li><picture><source srcset="badges/zero-javascript.jxl" type="image/jxl"><source srcset="badges/zero-javascript.webp" type="image/webp"><source srcset="badges/zero-javascript.png" type="image/png"><source srcset="badges/zero-javascript.avif" type="image/avif"><img src="badges/zero-javascript.png" alt="Proudly ZERO JavaScript!" width="88" height="31" loading="lazy"></picture></li>
+        <li><a href="https://debian.org/"><picture><source srcset="badges/debian-powered.webp" type="image/webp"><source srcset="badges/debian-powered.gif" type="image/gif"><source srcset="badges/debian-powered.jxl" type="image/jxl"><source srcset="badges/debian-powered.avif" type="image/avif"><img src="badges/debian-powered.gif" alt="debian POWERED" width="88" height="31" loading="lazy"></picture></a></li>
+        <li><picture><source srcset="badges/trans-flag.webp" type="image/webp"><source srcset="badges/trans-flag.gif" type="image/gif"><source srcset="badges/trans-flag.avif" type="image/avif"><img src="badges/trans-flag.gif" alt="Transgender pride flag" width="88" height="31" loading="lazy"></picture></li>
+        <li><a href="https://pi.dev/"><picture><source srcset="badges/pi.jxl" type="image/jxl"><source srcset="badges/pi.webp" type="image/webp"><source srcset="badges/pi.png" type="image/png"><source srcset="badges/pi.avif" type="image/avif"><img src="badges/pi.png" alt="pi agent harness" width="88" height="31" loading="lazy"></picture></a></li>
+        <li><a href="https://nginx.org"><picture><source srcset="badges/nginx.jxl" type="image/jxl"><source srcset="badges/nginx.png" type="image/png"><source srcset="badges/nginx.webp" type="image/webp"><source srcset="badges/nginx.avif" type="image/avif"><img src="badges/nginx.png" alt="nginx powered" width="88" height="31" loading="lazy"></picture></a></li>
+        <li><a href="https://xkcd.com"><picture><source srcset="badges/xkcd.jxl" type="image/jxl"><source srcset="badges/xkcd.webp" type="image/webp"><source srcset="badges/xkcd.png" type="image/png"><source srcset="badges/xkcd.avif" type="image/avif"><img src="badges/xkcd.png" alt="xkcd" width="88" height="31" loading="lazy"></picture></a></li>
+        <li><a href="https://www.getmonero.org/"><picture><source srcset="badges/monero.webp" type="image/webp"><source srcset="badges/monero.jxl" type="image/jxl"><source srcset="badges/monero.png" type="image/png"><source srcset="badges/monero.avif" type="image/avif"><img src="badges/monero.png" alt="I ❤️ MONERO" width="88" height="31" loading="lazy"></picture></a></li>
+        <li><a href="https://www.ntppool.org/"><picture><source srcset="badges/ntppool.webp" type="image/webp"><source srcset="badges/ntppool.jxl" type="image/jxl"><source srcset="badges/ntppool.avif" type="image/avif"><source srcset="badges/ntppool.png" type="image/png"><img src="badges/ntppool.png" alt="NTP Pool" width="88" height="31" loading="lazy"></picture></a></li>
+        <li><a href="https://www.deepseek.com/"><picture><source srcset="badges/deepseek.webp" type="image/webp"><source srcset="badges/deepseek.jxl" type="image/jxl"><source srcset="badges/deepseek.avif" type="image/avif"><source srcset="badges/deepseek.png" type="image/png"><img src="badges/deepseek.png" alt="Deepseek logo" width="88" height="31" loading="lazy"></picture></a></li>
+        <li><picture><source srcset="badges/open-weights-ai.webp" type="image/webp"><source srcset="badges/open-weights-ai.png" type="image/png"><source srcset="badges/open-weights-ai.jxl" type="image/jxl"><source srcset="badges/open-weights-ai.avif" type="image/avif"><img src="badges/open-weights-ai.png" alt="Open Weights AI" width="88" height="31" loading="lazy"></picture></li>
+        <li><a href="https://homestuck.com/"><picture><source srcset="badges/mspaintadventures.webp" type="image/webp"><source srcset="badges/mspaintadventures.jxl" type="image/jxl"><source srcset="badges/mspaintadventures.png" type="image/png"><source srcset="badges/mspaintadventures.avif" type="image/avif"><img src="badges/mspaintadventures.png" alt="MS Paint Adventures" width="88" height="31" loading="lazy"></picture></a></li>
+        <li><a href="https://archlinux.org"><picture><source srcset="badges/Arch.jxl" type="image/jxl"><source srcset="badges/Arch.webp" type="image/webp"><source srcset="badges/Arch.png" type="image/png"><source srcset="badges/Arch.avif" type="image/avif"><img src="badges/Arch.png" alt="Arch Linux" width="88" height="31" loading="lazy"></picture></a></li>
+        <li><a href="https://www.sbnation.com/a/17776-football"><picture><source srcset="badges/17776.jxl" type="image/jxl"><source srcset="badges/17776.webp" type="image/webp"><source srcset="badges/17776.png" type="image/png"><source srcset="badges/17776.avif" type="image/avif"><img src="badges/17776.png" alt="17776" width="88" height="31" loading="lazy"></picture></a></li>
+        <li><a href="https://ristar.itch.io/secret-little-haven"><picture><source srcset="badges/secretlittlehaven.jxl" type="image/jxl"><source srcset="badges/secretlittlehaven.webp" type="image/webp"><source srcset="badges/secretlittlehaven.png" type="image/png"><source srcset="badges/secretlittlehaven.avif" type="image/avif"><img src="badges/secretlittlehaven.png" alt="Secret Little Haven" width="88" height="31" loading="lazy"></picture></a></li>
+        <li><a href="https://dreamstation.systems/personal/justuseipv6.html"><picture><source srcset="badges/ipv6now.webp" type="image/webp"><source srcset="badges/ipv6now.jxl" type="image/jxl"><source srcset="badges/ipv6now.gif" type="image/gif"><source srcset="badges/ipv6now.avif" type="image/avif"><img src="badges/ipv6now.gif" alt="IPv6 Now! (parody of Netscape Now!)" width="88" height="31" loading="lazy"></picture></a></li>
+        <li><picture><source srcset="badges/http3QUIC.jxl" type="image/jxl"><source srcset="badges/http3QUIC.webp" type="image/webp"><source srcset="badges/http3QUIC.png" type="image/png"><source srcset="badges/http3QUIC.avif" type="image/avif"><img src="badges/http3QUIC.png" alt="HTTP/3 QUIC ✅ Supported" width="88" height="31" loading="lazy"></picture></li>
+    <!-- badges:end -->
+    </ul>
+  </footer>
+<!--# if expr="$theme = ubuntu804" --><!--# include virtual="/personal/chrome/bottom.html" --><!--# endif -->
+</body>
+</html>

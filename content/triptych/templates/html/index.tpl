@@ -170,6 +170,7 @@
       <a href="https://grandexchange.dreamstation.systems">{{s_openget}}</a>
       <a href="https://pingplace.dreamstation.systems/">{{s_pingplace}}</a>
       <a href="https://hallucinagent.dreamstation.systems/">{{s_hallucinagent}}</a>
+      <a href="stihtfotwnetg.html">{{s_stihtfotwnetg}}</a>
 
     </nav>
     <div id="theme-switcher" class="theme-switcher">

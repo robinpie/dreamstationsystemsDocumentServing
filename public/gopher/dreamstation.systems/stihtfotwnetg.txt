@@ -1,0 +1,32 @@
+Simple Things I Had To Find Out That Were Not Easy To Google
+============================================================
+
+None of this is particularly interesting, but these are some very simple facts that I couldn’t find on Google and I wanted to make Googleable.
+
+1. The final limits of the Windows 8.3 name algorithm
+2. The maximum size TXT record that popular public recursive DNS resolvers will serve, plus other weird DNS shit, as of 2027-01-01:
+
+    Resolver                       IPv4 addresses                 IPv6 addresses                             Max wire TXT RDATA    Max character data Max response
+    --------                       --------------                 --------------                             ------------------    ------------------ ------------
+    Cloudflare                     1.1.1.1, 1.0.0.1               2606:4700:4700::1111, ::1001               65,356                65,100             65,535
+    Google                         8.8.8.8, 8.8.4.4               2001:4860:4860::8888, ::8844               65,356                65,100             65,535
+    Quad9                          9.9.9.9, 149.112.112.112       2620:fe::fe, 2620:fe::9                    65,356                65,100             65,535
+    OpenDNS                        208.67.222.222, 208.67.220.220 2620:119:35::35, 2620:119:53::53           65,356                65,100             65,535
+    DNS.SB                         185.222.222.222, 45.11.45.11   2a09::, 2a11::                             65,356                65,100             65,535
+    Comodo                         8.26.56.26                                                                65,356                65,100             65,535
+    Yandex                         77.88.8.8                      2a02:6b8::feed:0ff, 2a02:6b8:0:1::feed:0ff 65,356                65,100             65,535
+    Level3                         4.2.2.1                                                                   65,356                65,100             65,535
+    AdGuard DNS                    94.140.14.14, 94.140.15.15     2a10:50c0::ad1:ff, ::ad2:ff                65,354                65,098             65,533
+    Control D                      76.76.2.0                      2606:1a40::, 2606:1a40:1::                 65,356 with +nocookie 65,100             65,535
+    CleanBrowsing (non‐validating) 185.228.168.9                                                             65,472                65,216             65,535
+
+   - Tested with 1‐char owner (a.dreamstation.systems), RRSIG from ns1.dreamstation.systems, and a TCP query with DO=1
+   - Longer owner shrinks the max by the QNAME delta: 21‐char owner gave 65,336 wire / 65,080 chars / 65,535 response
+   - Wire RDATA includes 1‐byte length prefixes; max records used 256 strings; character data = wire RDATA − 256.
+   - AdGuard caps the DNSSEC response at 65,533 bytes (65,335 returns TC even over TCP; DO=0 can serve full 65,356).
+   - Control D adds a 12‐byte EDNS COOKIE unless +nocookie; with COOKIE the short‐owner cap is 65,344 wire (long‐owner measured max 65,324).
+   - CleanBrowsing does not validate DNSSEC (no ad, strips RRSIG), so it can serve unsigned records above the signed limit
+
+The final limits of the Windows 8.3 name algorithm: /blog/win83names.txt
+
+This will likely be updated with many more things.
