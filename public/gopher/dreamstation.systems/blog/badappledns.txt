@@ -1,0 +1,19 @@
+Streaming the entirety of Bad Apple in decent quality, from DNS
+===============================================================
+
+    for i in {1..45}; do dig +tcp +short TXT "$i.bad-apple.dns-experiments.dreamstation.systems." | perl -ne 'for (/"((?:\\.|[^"\\])*)"/g) { s/\\(\d{3}|.)/length $1 == 3 ? chr $1 : $1/ge; print }'; done | ffplay -
+
+Try this out on your terminal (you need dig, perl, and ffplay). You’ll get the full Bad Apple video, in 54 kbps AV1 and 44 kbps Opus, streamed entirely over DNS. This should be minimal enough to stream on any decent connection, even with the overhead of doing it over 45 separate TCP connections to a likely‐cold cache.
+
+If this fails, check that the recursive resolver you’re using is returning the full ~62 KB records and isn’t eating non‐ASCII octets. I have tested that it works against Cloudflare, Google, and directly against my authoritative server.
+
+In total, the payloads are about 2.7 MB.
+
+A single TXT DNS record can hold up to 65,535 bytes (but the whole DNS message is also capped at 65,535 bytes, so in reality it’s quite a bit lower). Contrary to popular belief, TXT records are also not limited to ASCII, you can put any arbitrary binary in a TXT record. The vast majority of resolvers handle this fine, but a few don’t.
+
+We use 45 different subdomains so we can send more data and concatenate them together. In my one‐liner above, we fetch the TXT records from 1.bad-apple.dns-experiments.dreamstation.systems., 2.bad-apple.dns-experiments.dreamstation.systems., and so on until 45.bad-apple.dns-experiments.dreamstation.systems., use Perl to turn dig’s escaped text output back into raw bytes, and then play them.
+
+(I run my own authoritative DNS server. Please don’t abuse your registrar nameserver by storing megabytes of data there.)
+
+I’m graduating in IT in May 2027 and I’m looking for work.
+Résumé: https://dreamstation.systems/resume.html
